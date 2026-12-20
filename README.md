@@ -33,6 +33,7 @@ A full-stack real-time messaging application with **AI-powered reply suggestions
   - [Running the App](#running-the-app)
 - [API Endpoints](#-api-endpoints)
 - [Security](#-security)
+- [Testing](#-testing)
 - [Contributing](#-contributing)
 - [License](#-license)
 
@@ -355,6 +356,31 @@ This app uses [Arcjet](https://arcjet.com/) to protect all API routes with three
 - **Sliding window rate limiter** — limits each IP to 100 requests per 60 seconds
 
 Both REST API routes and Socket.IO connections require a valid JWT. Tokens are stored in HTTP-only cookies (not accessible from JavaScript) to prevent XSS token theft.
+
+---
+
+## Testing
+
+The backend test suite uses Node's built-in test runner. It runs unit tests for OTP hashing/email templates/mailer selection, then an end-to-end suite that boots an isolated server on port `3199`, exercises auth + OTP + messaging + Socket.IO flows against MongoDB, and cleans up its test data. The test server forces the console mailer, so no real emails are sent.
+
+```bash
+# Backend unit + end-to-end tests
+cd backend
+npm test
+
+# Include a live Groq AI reply-suggestion call
+# PowerShell:
+$env:RUN_LIVE_AI = "1"; npm test
+# macOS/Linux:
+RUN_LIVE_AI=1 npm test
+```
+
+```bash
+# Frontend static checks and production build
+cd frontend
+npm run lint
+npm run build
+```
 
 ---
 
