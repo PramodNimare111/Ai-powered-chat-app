@@ -11,7 +11,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "node tests/unit.test.mjs && node tests/e2e.test.mjs"
   },
   "dependencies": {
     "@arcjet/inspect": "^1.4.0",

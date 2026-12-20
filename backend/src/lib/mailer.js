@@ -63,6 +63,12 @@ const sendViaBrevo = async ({ to, subject, html, text }) => {
 };
 
 const sendViaResend = async ({ to, subject, html, text }) => {
+  if (!resendClient) {
+    const error = new Error("Resend is not configured. Set RESEND_API_KEY.");
+    error.code = "MAIL_NOT_CONFIGURED";
+    throw error;
+  }
+
   const { data, error } = await resendClient.emails.send({
     from: `${ENV.EMAIL_FROM_NAME || "CueChat"} <${ENV.EMAIL_FROM}>`,
     to,
