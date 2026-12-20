@@ -1,7 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { BotIcon, XIcon, SaveIcon } from "lucide-react";
+import toast from "react-hot-toast";
 import useAuthStore from "../store/useAuthStore";
+
+const PANEL_WIDTH = 256; // w-64
+const VIEWPORT_MARGIN = 12;
 
 function AutoReplySettings() {
   const { authUser, updateAutoReply } = useAuthStore();
@@ -19,15 +23,17 @@ function AutoReplySettings() {
   const openPanel = () => {
     if (btnRef.current) {
       const rect = btnRef.current.getBoundingClientRect();
+      // clamp so the panel never overflows the right/left edges of the viewport
+      const maxLeft = Math.max(VIEWPORT_MARGIN, window.innerWidth - PANEL_WIDTH - VIEWPORT_MARGIN);
       setPanelPos({
         top: rect.bottom + 8,
-        left: rect.left,
+        left: Math.min(Math.max(rect.left, VIEWPORT_MARGIN), maxLeft),
       });
     }
     setIsOpen(true);
   };
 
-  // close on outside click
+  // close on outside click or Escape
   useEffect(() => {
     if (!isOpen) return;
     const handleClick = (e) => {
@@ -35,12 +41,24 @@ function AutoReplySettings() {
         setIsOpen(false);
       }
     };
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
     document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen]);
 
   const handleToggle = () => {
-    updateAutoReply({ isEnabled: !isEnabled, message: draftMessage });
+    const trimmed = draftMessage.trim();
+    if (!trimmed) {
+      toast.error("Enter an auto-reply message first");
+      return;
+    }
+    updateAutoReply({ isEnabled: !isEnabled, message: trimmed });
   };
 
   const handleSaveMessage = () => {
@@ -50,18 +68,27 @@ function AutoReplySettings() {
   };
 
   return (
-    <div className="relative">
+    <div className="relative flex-1">
       {/* trigger button */}
       <button
         ref={btnRef}
+        type="button"
         data-autoreply-btn
-        className={`text-slate-400 hover:text-slate-200 transition-colors ${
-          isEnabled ? "text-cyan-400 hover:text-cyan-300" : ""
+        aria-label="Auto-reply settings"
+        aria-expanded={isOpen}
+        className={`w-full flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
+          isEnabled
+            ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20"
+            : "border-slate-700/60 bg-slate-800/60 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200"
         }`}
         onClick={() => (isOpen ? setIsOpen(false) : openPanel())}
         title="Auto-reply settings"
       >
-        <BotIcon className="size-5" />
+        <BotIcon className="size-4" />
+        <span>Auto-Reply</span>
+        <span
+          className={`size-1.5 rounded-full ${isEnabled ? "bg-emerald-400" : "bg-slate-500"}`}
+        />
       </button>
 
       {/* panel rendered at body level via portal — escapes all overflow:hidden parents */}
@@ -79,7 +106,9 @@ function AutoReplySettings() {
                 <span className="text-slate-200 text-sm font-medium">Auto-Reply</span>
               </div>
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
+                aria-label="Close auto-reply settings"
                 className="text-slate-400 hover:text-slate-200 transition-colors"
               >
                 <XIcon className="size-4" />
@@ -95,6 +124,10 @@ function AutoReplySettings() {
                 </p>
               </div>
               <button
+                type="button"
+                role="switch"
+                aria-checked={isEnabled}
+                aria-label="Toggle auto-reply"
                 onClick={handleToggle}
                 className={`relative w-11 h-6 rounded-full transition-colors ${
                   isEnabled ? "bg-cyan-500" : "bg-slate-600"
@@ -109,8 +142,11 @@ function AutoReplySettings() {
             </div>
 
             {/* message editor */}
-            <p className="text-slate-400 text-xs mb-2">Auto-reply message:</p>
+            <label htmlFor="auto-reply-message" className="block text-slate-400 text-xs mb-2">
+              Auto-reply message:
+            </label>
             <textarea
+              id="auto-reply-message"
               value={draftMessage}
               onChange={(e) => setDraftMessage(e.target.value)}
               maxLength={300}
@@ -121,6 +157,7 @@ function AutoReplySettings() {
             <div className="flex items-center justify-between mt-1">
               <span className="text-slate-500 text-xs">{draftMessage.length}/300</span>
               <button
+                type="button"
                 onClick={handleSaveMessage}
                 disabled={!draftMessage.trim()}
                 className="flex items-center gap-1.5 bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/30 transition-colors px-3 py-1.5 rounded-lg text-xs font-medium disabled:opacity-40 disabled:cursor-not-allowed"

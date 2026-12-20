@@ -14,7 +14,9 @@ function ReplySuggestions({ onSelectSuggestion }) {
         <div className="flex flex-col gap-2 items-end">
           {/* dismiss button */}
           <button
+            type="button"
             onClick={clearReplySuggestions}
+            aria-label="Dismiss reply suggestions"
             className="flex items-center gap-1 text-slate-500 hover:text-slate-300 transition-colors text-xs"
           >
             <XIcon className="size-3" />
@@ -24,6 +26,7 @@ function ReplySuggestions({ onSelectSuggestion }) {
           {replySuggestions.map((suggestion, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => {
                 onSelectSuggestion(suggestion);
                 clearReplySuggestions();
@@ -38,9 +41,11 @@ function ReplySuggestions({ onSelectSuggestion }) {
 
       {/* floating sparkle button */}
       <button
+        type="button"
         onClick={getReplySuggestions}
         disabled={isLoadingSuggestions}
         title="Get reply suggestions"
+        aria-label="Get AI reply suggestions"
         className={`flex items-center gap-2 px-4 py-2.5 rounded-full shadow-lg transition-all text-sm font-medium
           ${
             isLoadingSuggestions

@@ -1,12 +1,15 @@
 import cloudinary from "../lib/cloudinary.js";
-import { getReceiverSocketId, io } from "../lib/socket.js";
+import { emitToUser, isUserOnline } from "../lib/socket.js";
 import Message from "../models/Message.js";
 import User from "../models/User.js";
+import mongoose from "mongoose";
+
+const PUBLIC_USER_FIELDS = "_id fullName profilePic";
 
 export const getAllContacts = async (req, res) => {
   try {
     const loggedInUserId = req.user._id;
-    const filteredUsers = await User.find({ _id: { $ne: loggedInUserId } }).select("-password");
+    const filteredUsers = await User.find({ _id: { $ne: loggedInUserId } }).select(PUBLIC_USER_FIELDS);
 
     res.status(200).json(filteredUsers);
   } catch (error) {
@@ -20,12 +23,25 @@ export const getMessagesByUserId = async (req, res) => {
     const myId = req.user._id;
     const { id: userToChatId } = req.params;
 
+    if (!mongoose.isValidObjectId(userToChatId)) {
+      return res.status(400).json({ message: "Invalid user id" });
+    }
+
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 100, 1), 200);
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+
+    // fetch newest `limit` messages for the requested page, then return oldest-first
     const messages = await Message.find({
       $or: [
         { senderId: myId, receiverId: userToChatId },
         { senderId: userToChatId, receiverId: myId },
       ],
-    });
+    })
+      .sort({ createdAt: -1, _id: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit);
+
+    messages.reverse();
 
     res.status(200).json(messages);
   } catch (error) {
@@ -39,6 +55,10 @@ export const sendMessage = async (req, res) => {
     const { text, image } = req.body;
     const { id: receiverId } = req.params;
     const senderId = req.user._id;
+
+    if (!mongoose.isValidObjectId(receiverId)) {
+      return res.status(400).json({ message: "Invalid receiver id" });
+    }
 
     if (!text && !image) {
       return res.status(400).json({ message: "Text or image is required." });
@@ -67,16 +87,12 @@ export const sendMessage = async (req, res) => {
 
     await newMessage.save();
 
-    const receiverSocketId = getReceiverSocketId(receiverId);
-    if (receiverSocketId) {
-      io.to(receiverSocketId).emit("newMessage", newMessage);
-    }
+    emitToUser(receiverId, "newMessage", newMessage);
 
     res.status(201).json(newMessage);
 
     // auto-reply: trigger only if receiver is offline and has auto-reply enabled
-    const isReceiverOnline = !!getReceiverSocketId(receiverId);
-    if (!isReceiverOnline && receiver.autoReply?.isEnabled && receiver.autoReply?.message) {
+    if (!isUserOnline(receiverId) && receiver.autoReply?.isEnabled && receiver.autoReply?.message) {
       // small delay so it feels natural
       setTimeout(async () => {
         try {
@@ -87,11 +103,8 @@ export const sendMessage = async (req, res) => {
           });
           await autoReplyMessage.save();
 
-          // deliver to sender if they are online
-          const senderSocketId = getReceiverSocketId(senderId.toString());
-          if (senderSocketId) {
-            io.to(senderSocketId).emit("newMessage", autoReplyMessage);
-          }
+          // deliver to sender's open tabs/devices
+          emitToUser(senderId, "newMessage", autoReplyMessage);
         } catch (err) {
           console.log("Error sending auto-reply:", err.message);
         }
@@ -107,21 +120,26 @@ export const getChatPartners = async (req, res) => {
   try {
     const loggedInUserId = req.user._id;
 
-    const messages = await Message.find({
-      $or: [{ senderId: loggedInUserId }, { receiverId: loggedInUserId }],
-    });
+    // aggregation avoids loading every message into memory
+    const partnerRows = await Message.aggregate([
+      {
+        $match: {
+          $or: [{ senderId: loggedInUserId }, { receiverId: loggedInUserId }],
+        },
+      },
+      {
+        $project: {
+          partnerId: {
+            $cond: [{ $eq: ["$senderId", loggedInUserId] }, "$receiverId", "$senderId"],
+          },
+        },
+      },
+      { $group: { _id: "$partnerId" } },
+    ]);
 
-    const chatPartnerIds = [
-      ...new Set(
-        messages.map((msg) =>
-          msg.senderId.toString() === loggedInUserId.toString()
-            ? msg.receiverId.toString()
-            : msg.senderId.toString()
-        )
-      ),
-    ];
+    const chatPartnerIds = partnerRows.map((row) => row._id);
 
-    const chatPartners = await User.find({ _id: { $in: chatPartnerIds } }).select("-password");
+    const chatPartners = await User.find({ _id: { $in: chatPartnerIds } }).select(PUBLIC_USER_FIELDS);
 
     res.status(200).json(chatPartners);
   } catch (error) {

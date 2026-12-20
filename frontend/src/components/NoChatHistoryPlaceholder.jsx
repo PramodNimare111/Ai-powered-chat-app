@@ -1,6 +1,12 @@
 import { MessageCircleIcon } from "lucide-react";
 
-const NoChatHistoryPlaceholder = ({ name }) => {
+const QUICK_REPLIES = [
+  { emoji: "👋", label: "Say Hello", text: "Hello! 👋" },
+  { emoji: "🤝", label: "How are you?", text: "Hey, how are you?" },
+  { emoji: "📅", label: "Meet up soon?", text: "Would you like to meet up soon?" },
+];
+
+const NoChatHistoryPlaceholder = ({ name, onQuickReply }) => {
   return (
     <div className="flex flex-col items-center justify-center h-full text-center p-6">
       <div className="w-16 h-16 bg-gradient-to-br from-cyan-500/20 to-cyan-400/10 rounded-full flex items-center justify-center mb-5">
@@ -16,15 +22,16 @@ const NoChatHistoryPlaceholder = ({ name }) => {
         <div className="h-px w-32 bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent mx-auto"></div>
       </div>
       <div className="flex flex-wrap gap-2 justify-center">
-        <button className="px-4 py-2 text-xs font-medium text-cyan-400 bg-cyan-500/10 rounded-full hover:bg-cyan-500/20 transition-colors">
-          👋 Say Hello
-        </button>
-        <button className="px-4 py-2 text-xs font-medium text-cyan-400 bg-cyan-500/10 rounded-full hover:bg-cyan-500/20 transition-colors">
-          🤝 How are you?
-        </button>
-        <button className="px-4 py-2 text-xs font-medium text-cyan-400 bg-cyan-500/10 rounded-full hover:bg-cyan-500/20 transition-colors">
-          📅 Meet up soon?
-        </button>
+        {QUICK_REPLIES.map((reply) => (
+          <button
+            key={reply.label}
+            type="button"
+            onClick={() => onQuickReply?.(reply.text)}
+            className="px-4 py-2 text-xs font-medium text-cyan-400 bg-cyan-500/10 rounded-full hover:bg-cyan-500/20 transition-colors"
+          >
+            {reply.emoji} {reply.label}
+          </button>
+        ))}
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import useAuthStore from "../store/useAuthStore";
 import useChatStore from "../store/useChatStore";
 import ChatHeader from "./ChatHeader";
@@ -14,12 +14,17 @@ function ChatContainer() {
     getMessagesByUserId,
     messages,
     isMessagesLoading,
+    hasMoreMessages,
+    isLoadingOlder,
+    loadOlderMessages,
     subscribeToMessages,
     unsubscribeFromMessages,
   } = useChatStore();
   const { authUser } = useAuthStore();
   const messageEndRef = useRef(null);
-  const [prefillText, setPrefillText] = useState("");
+  const prevLastMessageIdRef = useRef(null);
+  const inputRef = useRef(null);
+  const [draftText, setDraftText] = useState("");
 
   useEffect(() => {
     getMessagesByUserId(selectedUser._id);
@@ -29,10 +34,21 @@ function ChatContainer() {
   }, [selectedUser, getMessagesByUserId, subscribeToMessages, unsubscribeFromMessages]);
 
   useEffect(() => {
-    if (messageEndRef.current) {
-      messageEndRef.current.scrollIntoView({ behavior: "smooth" });
-    }
+    const lastMessageId = messages[messages.length - 1]?._id;
+    if (!lastMessageId || lastMessageId === prevLastMessageIdRef.current) return;
+
+    const isFirstLoad = !prevLastMessageIdRef.current;
+    prevLastMessageIdRef.current = lastMessageId;
+    // prepending older history keeps the same last id, so it won't force a scroll
+    messageEndRef.current?.scrollIntoView({ behavior: isFirstLoad ? "auto" : "smooth" });
   }, [messages]);
+
+  // prefill the composer from AI suggestions / quick replies and focus it
+  const handlePrefill = useCallback((text) => {
+    setDraftText(text);
+    // focus after React flushes the new value
+    setTimeout(() => inputRef.current?.focus(), 0);
+  }, []);
 
   return (
     <div className="flex flex-col flex-1 min-h-0 relative">
@@ -41,6 +57,18 @@ function ChatContainer() {
       <div className="flex-1 overflow-y-auto px-6 py-8 min-h-0">
         {messages.length > 0 && !isMessagesLoading ? (
           <div className="max-w-3xl mx-auto space-y-6">
+            {hasMoreMessages && (
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={loadOlderMessages}
+                  disabled={isLoadingOlder}
+                  className="px-4 py-1.5 text-xs font-medium text-cyan-400 bg-cyan-500/10 rounded-full hover:bg-cyan-500/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isLoadingOlder ? "Loading older messages..." : "Load older messages"}
+                </button>
+              </div>
+            )}
             {messages.map((msg) => {
               const isMine = msg.senderId?.toString() === authUser._id?.toString();
               return (
@@ -54,12 +82,16 @@ function ChatContainer() {
         ) : isMessagesLoading ? (
           <MessagesLoadingSkeleton />
         ) : (
-          <NoChatHistoryPlaceholder name={selectedUser.fullName} />
+          <NoChatHistoryPlaceholder name={selectedUser.fullName} onQuickReply={handlePrefill} />
         )}
       </div>
 
-      <ReplySuggestions onSelectSuggestion={(text) => setPrefillText(text)} />
-      <MessageInput prefillText={prefillText} onPrefillConsumed={() => setPrefillText("")} />
+      <ReplySuggestions onSelectSuggestion={handlePrefill} />
+      <MessageInput
+        text={draftText}
+        onTextChange={setDraftText}
+        inputRef={inputRef}
+      />
     </div>
   );
 }

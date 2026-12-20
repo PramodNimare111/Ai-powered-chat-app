@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="frontend/public/logo.png" alt="Messenger Logo" width="100" />
+<img src="frontend/public/logo.png" alt="CueChat Logo" width="100" />
 
-# AI-Powered Chat App
+# CueChat
 
-A full-stack real-time messaging application with **AI-powered reply suggestions**, **auto-reply**, **image sharing**, and **live online presence** — built with React, Node.js, Socket.IO, and MongoDB.
+> **Cue the conversation.**
+
+A full-stack real-time messaging application with **AI-powered reply suggestions**, **auto-reply**, **image sharing**, **message translation**, and **live online presence** — built with React, Node.js, Socket.IO, and MongoDB.
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react)](https://react.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-Express_5-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
@@ -38,9 +40,9 @@ A full-stack real-time messaging application with **AI-powered reply suggestions
 
 ## About the Project
 
-**Messenger** is a modern, full-stack real-time chat application that goes beyond basic messaging. It integrates an AI model (Groq's LLaMA 3) to suggest contextual replies based on your conversation, and features auto-reply for when you're offline — all wrapped in a sleek dark UI with ambient glow effects.
+**CueChat** is a modern, full-stack real-time chat application that goes beyond basic messaging. It integrates an AI model (Groq's allam-2-7b, with Qwen and GPT-OSS fallbacks) to suggest contextual replies based on your conversation, and features auto-reply for when you're offline — all wrapped in a sleek dark UI with ambient glow effects.
 
-The app is production-ready: JWT authentication, Arcjet security middleware (bot detection, rate limiting, shield protection), Cloudinary image uploads, welcome emails via Resend, and an optimistic UI for a snappy messaging experience.
+The app is production-ready: JWT authentication, email-verified signup with hashed single-use OTP codes, Brevo transactional email (with Resend fallback), Arcjet security middleware (bot detection, rate limiting, shield protection), Cloudinary image uploads, and an optimistic UI for a snappy messaging experience.
 
 ---
 
@@ -65,7 +67,7 @@ The app is production-ready: JWT authentication, Arcjet security middleware (bot
 
 ### AI-Powered Reply Suggestions
 - Click the **✨ Suggest reply** button in any conversation
-- The app sends the last 20 messages as a transcript to the Groq LLaMA 3.1 model
+- The app sends the last 20 messages as a transcript to the Groq `allam-2-7b` model (with automatic fallbacks to Qwen and GPT-OSS)
 - Receive 3 short, context-aware reply suggestions as clickable chips
 - Select a suggestion to auto-fill the message input for quick editing and sending
 
@@ -84,8 +86,15 @@ The app is production-ready: JWT authentication, Arcjet security middleware (bot
 
 ### Authentication
 - Secure signup and login with **JWT** (stored in HTTP-only cookies)
+- Two-step email-verified signup: 6-digit OTP emailed to the user (10-minute expiry, 60-second resend cooldown, max 5 attempts, single-use, hashed at rest)
 - Password hashing with **bcrypt**
-- Welcome email sent on signup via **Resend**
+- Welcome email sent on signup
+
+### Image Viewer
+- Click any shared image to open a full-size lightbox with Download and Open-in-new-tab actions
+
+### Message Translation
+- Translate any message inline by picking source and target languages
 
 ### Keyboard Sound Effects
 - Toggleable keystroke sound effects while typing (4 randomized sounds)
@@ -121,9 +130,9 @@ The app is production-ready: JWT authentication, Arcjet security middleware (bot
 | [MongoDB](https://www.mongodb.com/) + [Mongoose 9](https://mongoosejs.com/) | Database & ODM |
 | [JWT](https://jwt.io/) + [bcryptjs](https://github.com/dcodeIO/bcrypt.js) | Auth & password hashing |
 | [Cloudinary](https://cloudinary.com/) | Image upload & storage |
-| [Resend](https://resend.com/) | Transactional emails |
+| [Resend](https://resend.com/) + [Brevo](https://www.brevo.com/) | Transactional emails (OTP + welcome) |
 | [Arcjet](https://arcjet.com/) | Security middleware |
-| [Groq API](https://groq.com/) (LLaMA 3.1 8B) | AI reply suggestions |
+| [Groq API](https://groq.com/) (allam-2-7b + Qwen + GPT-OSS fallbacks) | AI reply suggestions |
 
 ---
 
@@ -138,13 +147,15 @@ Ai-powered-chat-app/
 │       │   ├── message.controller.js     # Send/get messages, contacts, chat partners, auto-reply trigger
 │       │   └── Suggestion.controller.js  # AI reply suggestions via Groq API
 │       ├── emails/
-│       │   ├── emailHandlers.js          # Email sending logic
-│       │   └── emailTemplates.js         # Welcome email HTML template
+│       │   ├── emailHandlers.js          # Welcome email handler
+│       │   └── emailTemplates.js         # Welcome + OTP email HTML templates
 │       ├── lib/
 │       │   ├── arcjet.js                 # Security middleware config
 │       │   ├── cloudinary.js             # Cloudinary client
 │       │   ├── db.js                     # MongoDB connection
 │       │   ├── env.js                    # Typed env variable access
+│       │   ├── mailer.js                 # Brevo → Resend → dev console email delivery
+│       │   ├── otp.js                    # OTP generation, HMAC hashing, limits
 │       │   ├── resend.js                 # Resend email client
 │       │   ├── socket.js                 # Socket.IO server + online user map
 │       │   └── utils.js                  # JWT token generator
@@ -154,27 +165,32 @@ Ai-powered-chat-app/
 │       │   └── socket.auth.middleware.js # JWT verification for Socket.IO
 │       ├── models/
 │       │   ├── User.js                   # User schema (incl. autoReply field)
+│       │   ├── Otp.js                    # Hashed signup OTP records (TTL index)
 │       │   └── Message.js                # Message schema (text + image)
 │       ├── routes/
-│       │   ├── auth.routes.js            # /api/auth/*
+│       │   ├── auth.routes.js            # /api/auth/* (login, OTP signup)
 │       │   └── message.routes.js         # /api/messages/*
 │       └── server.js                     # Express app entry point
 ├── frontend/
 │   └── src/
 │       ├── components/
 │       │   ├── AutoReplySettings.jsx     # Auto-reply toggle & message editor
+│       │   ├── BrandLogo.jsx             # Animated CueChat mark + wordmark
 │       │   ├── ChatContainer.jsx         # Main chat view
 │       │   ├── ChatHeader.jsx            # Chat header with user info & actions
+│       │   ├── ImageLightbox.jsx         # Full-size image viewer + download
 │       │   ├── MessageInput.jsx          # Text/image input with sound effects
-│       │   ├── Messagebubble.jsx         # Individual message bubble
+│       │   ├── MessageBubble.jsx         # Individual message bubble + translation
 │       │   ├── ReplySuggestions.jsx      # AI suggestion chips + sparkle button
 │       │   └── ...                       # Other UI components
 │       ├── hooks/
 │       │   └── useKeyboardSound.js       # Randomized keystroke audio hook
 │       ├── pages/
-│       │   ├── ChatPage.jsx              # Main chat layout
+│       │   ├── HomePage.jsx              # Public landing page (hero, features, security)
+│       │   ├── ChatPage.jsx              # Main chat layout (/chat)
 │       │   ├── LoginPage.jsx             # Login form
-│       │   └── SignUpPage.jsx            # Registration form
+│       │   ├── NotFoundPage.jsx          # Branded 404 page for unknown routes
+│       │   └── SignUpPage.jsx            # Two-step OTP registration form
 │       ├── store/
 │       │   ├── useAuthStore.jsx          # Auth state + socket management
 │       │   └── useChatStore.jsx          # Chat/messages/suggestions state
@@ -200,7 +216,7 @@ You will also need accounts and API keys for:
 |---|---|---|
 | MongoDB Atlas | Database | [mongodb.com](https://www.mongodb.com/atlas) |
 | Cloudinary | Image storage | [cloudinary.com](https://cloudinary.com/) |
-| Resend | Welcome emails | [resend.com](https://resend.com/) |
+| Brevo (recommended) or Resend | OTP + welcome emails | [brevo.com](https://www.brevo.com/) |
 | Arcjet | Security | [arcjet.com](https://arcjet.com/) |
 | Groq | AI suggestions | [console.groq.com](https://console.groq.com/) |
 
@@ -216,10 +232,12 @@ PORT=3000
 NODE_ENV=development
 
 # Database
-MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/messenger
+MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/cuechat
 
 # Auth
 JWT_SECRET=your_super_secret_jwt_key
+# Optional: separate HMAC secret for hashing OTP codes (falls back to JWT_SECRET)
+# OTP_SECRET=your_otp_hash_secret
 
 # Client (for CORS + email links)
 CLIENT_URL=http://localhost:5173
@@ -229,17 +247,23 @@ CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 
-# Resend (email)
-RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
+# Email (OTP signup + welcome email)
+# Option A (free, no domain needed): create a Brevo account, verify a sender address,
+# then set BREVO_API_KEY and EMAIL_FROM=<that verified address>.
+BREVO_API_KEY=xkeysib-your-brevo-api-key
+# Option B: Resend (free tier requires a verified sending domain; onboarding@resend.dev
+# can only email your own Resend account address)
+RESEND_API_KEY=re_your_resend_api_key
 EMAIL_FROM=noreply@yourdomain.com
-EMAIL_FROM_NAME=Messenger
+EMAIL_FROM_NAME=CueChat
+# In development, if neither provider is usable, OTP codes are printed to the backend console.
 
 # Arcjet (security)
-ARCJET_KEY=ajkey_xxxxxxxxxxxxxxxxxxxx
+ARCJET_KEY=ajkey_your_arcjet_key
 ARCJET_ENV=development
 
 # Groq (AI suggestions)
-GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxx
+GROQ_API_KEY=gsk_your_groq_api_key
 ```
 
 > **Note:** Never commit your `.env` file. It is already listed in `.gitignore`.
@@ -281,7 +305,7 @@ npm run dev
 ```
 
 The app will be available at:
-- Frontend: `http://localhost:5173`
+- Frontend: `http://localhost:5173` — landing page at `/`, chat app at `/chat`
 - Backend API: `http://localhost:3000`
 
 **Production build:**
@@ -302,7 +326,8 @@ npm start
 
 | Method | Endpoint | Description | Auth Required |
 |---|---|---|---|
-| `POST` | `/signup` | Register a new user + send welcome email | ❌ |
+| `POST` | `/signup/send-otp` | Validate signup details and email a 6-digit OTP | ❌ |
+| `POST` | `/signup/verify-otp` | Verify OTP, create the account, send welcome email | ❌ |
 | `POST` | `/login` | Login and receive JWT cookie | ❌ |
 | `POST` | `/logout` | Clear JWT cookie | ✅ |
 | `GET` | `/check` | Verify current session | ✅ |

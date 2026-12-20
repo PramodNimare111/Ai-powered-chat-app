@@ -8,10 +8,15 @@ const mouseClickSound = new Audio("/sounds/mouse-click.mp3");
 
 function ProfileHeader() {
   const { logout, authUser, updateProfile } = useAuthStore();
-  const { isSoundEnabled, toggleSound } = useChatStore();
+  const { isSoundEnabled, toggleSound, reset: resetChat } = useChatStore();
   const [selectedImg, setSelectedImg] = useState(null);
 
   const fileInputRef = useRef(null);
+
+  const handleLogout = async () => {
+    const ok = await logout();
+    if (ok) resetChat();
+  };
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
@@ -28,22 +33,25 @@ function ProfileHeader() {
   };
 
   return (
-    <div className="p-6 border-b border-slate-700/50">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+    <div className="p-4 border-b border-slate-700/50 space-y-3">
+      {/* TOP ROW: avatar + name/status + logout */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-3 min-w-0">
           {/* AVATAR */}
-          <div className="avatar online">
+          <div className="avatar online shrink-0">
             <button
-              className="size-14 rounded-full overflow-hidden relative group"
+              type="button"
+              aria-label="Change profile picture"
+              className="size-12 rounded-full overflow-hidden relative group ring-2 ring-cyan-500/20"
               onClick={() => fileInputRef.current.click()}
             >
               <img
-                src={selectedImg || authUser.profilePic || "/../../public/avatar.png"}
+                src={selectedImg || authUser.profilePic || "/avatar.png"}
                 alt="User image"
                 className="size-full object-cover"
               />
               <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                <span className="text-white text-xs">Change</span>
+                <span className="text-white text-[10px] font-medium">Change</span>
               </div>
             </button>
 
@@ -57,44 +65,55 @@ function ProfileHeader() {
           </div>
 
           {/* USERNAME & ONLINE TEXT */}
-          <div>
-            <h3 className="text-slate-200 font-medium text-base max-w-[180px] truncate">
+          <div className="min-w-0">
+            <h3 className="text-slate-100 font-semibold text-sm truncate" title={authUser.fullName}>
               {authUser.fullName}
             </h3>
-
-            <p className="text-slate-400 text-xs">Online</p>
+            <p className="flex items-center gap-1.5 text-slate-400 text-xs mt-0.5">
+              <span className="inline-block size-1.5 rounded-full bg-emerald-400" />
+              Online
+            </p>
           </div>
         </div>
 
-        {/* BUTTONS */}
-        <div className="flex gap-4 items-center">
-          {/* AUTO REPLY SETTINGS BTN */}
-          <AutoReplySettings />
+        {/* LOGOUT BTN */}
+        <button
+          type="button"
+          aria-label="Logout"
+          title="Logout"
+          className="shrink-0 rounded-lg p-2 text-slate-400 hover:text-rose-300 hover:bg-slate-700/50 transition-colors"
+          onClick={handleLogout}
+        >
+          <LogOutIcon className="size-4" />
+        </button>
+      </div>
 
-          {/* LOGOUT BTN */}
-          <button
-            className="text-slate-400 hover:text-slate-200 transition-colors"
-            onClick={logout}
-          >
-            <LogOutIcon className="size-5" />
-          </button>
+      {/* BOTTOM ROW: auto-reply + sound settings */}
+      <div className="flex items-center gap-2">
+        <AutoReplySettings />
 
-          {/* SOUND TOGGLE BTN */}
-          <button
-            className="text-slate-400 hover:text-slate-200 transition-colors"
-            onClick={() => {
-              mouseClickSound.currentTime = 0;
-              mouseClickSound.play().catch((error) => console.log("Audio play failed:", error));
-              toggleSound();
-            }}
-          >
-            {isSoundEnabled ? (
-              <Volume2Icon className="size-5" />
-            ) : (
-              <VolumeOffIcon className="size-5" />
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          aria-label={isSoundEnabled ? "Disable sound effects" : "Enable sound effects"}
+          title={isSoundEnabled ? "Disable sound effects" : "Enable sound effects"}
+          className={`flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
+            isSoundEnabled
+              ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20"
+              : "border-slate-700/60 bg-slate-800/60 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200"
+          }`}
+          onClick={() => {
+            mouseClickSound.currentTime = 0;
+            mouseClickSound.play().catch((error) => console.log("Audio play failed:", error));
+            toggleSound();
+          }}
+        >
+          {isSoundEnabled ? (
+            <Volume2Icon className="size-4" />
+          ) : (
+            <VolumeOffIcon className="size-4" />
+          )}
+          <span>{isSoundEnabled ? "Sound On" : "Sound Off"}</span>
+        </button>
       </div>
     </div>
   );

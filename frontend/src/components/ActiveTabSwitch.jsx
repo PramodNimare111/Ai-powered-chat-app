@@ -17,14 +17,14 @@ function ActiveTabSwitch() {
       </button>
 
       <button
-        onClick={() => setActiveTab("contacts")}
+        onClick={() => setActiveTab("users")}
         className={`flex-1 py-2 px-4 rounded-lg border-2 border-slate-700/50 transition-colors ${
-          activeTab === "contacts"
+          activeTab === "users"
             ? "bg-cyan-500/20 text-cyan-400"
             : "text-slate-400 hover:bg-slate-700/30"
         }`}
       >
-        Contacts
+        Users
       </button>
     </div>
   );

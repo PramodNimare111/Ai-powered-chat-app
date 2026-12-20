@@ -10,7 +10,8 @@ const BASE_URL = import.meta.env.MODE === "development"
 const useAuthStore = create((set, get) => ({
   authUser: null,
   isCheckingAuth: true,
-  isSigningUp: false,
+  isSendingOtp: false,
+  isVerifyingOtp: false,
   isLoggingIn: false,
   socket: null,
   onlineUsers: [],
@@ -28,18 +29,40 @@ const useAuthStore = create((set, get) => ({
     }
   },
 
-  signup: async (data) => {
-    set({ isSigningUp: true });
+  // signup step 1: request a 6-digit verification code by email
+  sendSignupOtp: async (data) => {
+    set({ isSendingOtp: true });
     try {
-      const res = await axiosInstance.post("/auth/signup", data);
-      set({ authUser: res.data });
+      const res = await axiosInstance.post("/auth/signup/send-otp", data);
+      return { success: true, data: res.data };
+    } catch (error) {
+      const message = error.response?.data?.message || "Could not send verification code";
+      toast.error(message);
+      return {
+        success: false,
+        message,
+        retryAfter: error.response?.data?.retryAfter,
+      };
+    } finally {
+      set({ isSendingOtp: false });
+    }
+  },
 
+  // signup step 2: verify the code and create the account
+  verifySignupOtp: async (data) => {
+    set({ isVerifyingOtp: true });
+    try {
+      const res = await axiosInstance.post("/auth/signup/verify-otp", data);
+      set({ authUser: res.data });
       toast.success("Account created successfully!");
       get().connectSocket();
+      return { success: true, data: res.data };
     } catch (error) {
-      toast.error(error.response.data.message);
+      const message = error.response?.data?.message || "Could not verify code";
+      toast.error(message);
+      return { success: false, message };
     } finally {
-      set({ isSigningUp: false });
+      set({ isVerifyingOtp: false });
     }
   },
 
@@ -53,7 +76,7 @@ const useAuthStore = create((set, get) => ({
 
       get().connectSocket();
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Could not log in");
     } finally {
       set({ isLoggingIn: false });
     }
@@ -62,12 +85,14 @@ const useAuthStore = create((set, get) => ({
   logout: async () => {
     try {
       await axiosInstance.post("/auth/logout");
-      set({ authUser: null });
+      set({ authUser: null, onlineUsers: [] });
       toast.success("Logged out successfully");
       get().disconnectSocket();
+      return true;
     } catch (error) {
       toast.error("Error logging out");
       console.log("Logout error:", error);
+      return false;
     }
   },
 
@@ -78,7 +103,7 @@ const useAuthStore = create((set, get) => ({
       toast.success("Profile updated successfully");
     } catch (error) {
       console.log("Error in update profile:", error);
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Could not update profile");
     }
   },
 

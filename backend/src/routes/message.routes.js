@@ -7,7 +7,7 @@ import {
   
 } from "../controllers/message.controller.js";
 import { protectRoute } from "../middleware/auth.middleware.js";
-import { getReplySuggestions } from "../controllers/suggestion.controller.js";
+import { getReplySuggestions } from "../controllers/Suggestion.controller.js";
 import { arcjetProtection } from "../middleware/arcjet.middleware.js";
 
 const router = express.Router();
