@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* app is dark-only: keep native form controls/scrollbars dark in every browser */
+html {
+  color-scheme: dark;
+}
+
+@keyframes lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox-fade-in {
+  animation: lightbox-fade-in 150ms ease-out;
+}
+
 @property --border-angle {
   inherits: false;
   initial-value: 0deg;
@@ -32,4 +50,99 @@
 .auth-link {
   @apply px-4 py-2 inline-block bg-cyan-500/10 rounded-lg text-cyan-400
   hover:text-cyan-500 text-sm transition-colors;
+}
+
+/* ---- CueChat brand lockup animations ---- */
+@keyframes brand-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes brand-halo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes brand-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes brand-sparkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+
+@keyframes brand-shimmer {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+.brand-float {
+  animation: brand-float 4.5s ease-in-out infinite;
+}
+
+.brand-halo {
+  animation: brand-halo 4.5s ease-in-out infinite;
+}
+
+.brand-eyes {
+  animation: brand-blink 5.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.brand-sparkle {
+  animation: brand-sparkle 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.brand-sparkle-delay {
+  animation-delay: 1.4s;
+}
+
+.brand-shimmer {
+  background-size: 200% auto;
+  animation: brand-shimmer 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-float,
+  .brand-halo,
+  .brand-eyes,
+  .brand-sparkle,
+  .brand-shimmer {
+    animation: none;
+  }
 }

@@ -1,6 +1,7 @@
 import React,{ useState } from "react";
 import useAuthStore from "../store/useAuthStore";
 import BorderAnimatedContainer from "../components/BorderAnimatedContainer";
+import BrandLogo from "../components/BrandLogo";
 import { MessageCircleIcon, MailIcon, LoaderIcon, LockIcon } from "lucide-react";
 import { Link } from "react-router";
 
@@ -14,18 +15,24 @@ function LoginPage() {
   };
 
   return (
-    <div className="w-full flex items-center justify-center p-4 bg-slate-900">
-      <div className="relative w-full max-w-6xl md:h-[750px] h-[650px]">
-        <BorderAnimatedContainer>
+    <div className="w-full flex items-center justify-center p-4">
+      <div className="relative w-full max-w-6xl">
+        <BorderAnimatedContainer className="min-h-[650px] md:min-h-[730px]">
           <div className="w-full flex flex-col md:flex-row">
             {/* FORM CLOUMN - LEFT SIDE */}
             <div className="md:w-1/2 p-8 flex items-center justify-center md:border-r border-slate-600/30">
               <div className="w-full max-w-md">
-                {/* HEADING TEXT */}
-                <div className="text-center mb-8">
-                  <MessageCircleIcon className="w-12 h-12 mx-auto text-slate-400 mb-4" />
-                  <h2 className="text-2xl font-bold text-slate-200 mb-2">Welcome Back</h2>
-                  <p className="text-slate-400">Login to access to your account</p>
+                {/* BRAND + HEADING */}
+                <div className="text-center mb-7">
+                  <BrandLogo className="mb-6" />
+
+                  <h2 className="text-3xl font-bold text-slate-200">
+                    Welcome Back
+                  </h2>
+
+                  <p className="text-slate-400 mt-2">
+                    Login to access your account
+                  </p>
                 </div>
 
                 {/* FORM */}
@@ -41,7 +48,7 @@ function LoginPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="input"
-                        placeholder="johndoe@gmail.com"
+                        placeholder="Enter your email address"
                       />
                     </div>
                   </div>
@@ -77,6 +84,15 @@ function LoginPage() {
                     Don't have an account? Sign Up
                   </Link>
                 </div>
+
+                <div className="mt-3 text-center">
+                  <Link
+                    to="/"
+                    className="text-xs font-medium text-slate-500 transition-colors hover:text-cyan-300"
+                  >
+                    ← Back to home
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -84,7 +100,7 @@ function LoginPage() {
             <div className="hidden md:w-1/2 md:flex items-center justify-center p-6 bg-gradient-to-bl from-slate-800/20 to-transparent">
               <div>
                 <img
-                  src="../../public/login.png"
+                  src="/login.png"
                   alt="People using mobile devices"
                   className="w-full h-auto object-contain"
                 />

@@ -37,7 +37,12 @@ function ChatHeader() {
         </div>
       </div>
 
-      <button onClick={() => setSelectedUser(null)}>
+      <button
+        type="button"
+        onClick={() => setSelectedUser(null)}
+        aria-label="Close conversation"
+        title="Close conversation"
+      >
         <XIcon className="w-5 h-5 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer" />
       </button>
     </div>

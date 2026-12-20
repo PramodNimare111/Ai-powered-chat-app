@@ -1,10 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import useAuthStore from "../store/useAuthStore";
 import useChatStore from "../store/useChatStore";
 import ChatHeader from "./ChatHeader";
 import NoChatHistoryPlaceholder from "./NoChatHistoryPlaceholder";
 import MessageInput from "./MessageInput";
 import MessagesLoadingSkeleton from "./MessagesLoadingSkeleton";
+import ReplySuggestions from "./ReplySuggestions";
+import MessageBubble from "./MessageBubble";
 
 function ChatContainer() {
   const {
@@ -12,69 +14,85 @@ function ChatContainer() {
     getMessagesByUserId,
     messages,
     isMessagesLoading,
+    hasMoreMessages,
+    isLoadingOlder,
+    loadOlderMessages,
     subscribeToMessages,
     unsubscribeFromMessages,
   } = useChatStore();
   const { authUser } = useAuthStore();
   const messageEndRef = useRef(null);
+  const prevLastMessageIdRef = useRef(null);
+  const inputRef = useRef(null);
+  const [draftText, setDraftText] = useState("");
 
   useEffect(() => {
     getMessagesByUserId(selectedUser._id);
     subscribeToMessages();
 
-    // clean up
     return () => unsubscribeFromMessages();
   }, [selectedUser, getMessagesByUserId, subscribeToMessages, unsubscribeFromMessages]);
 
   useEffect(() => {
-    if (messageEndRef.current) {
-      messageEndRef.current.scrollIntoView({ behavior: "smooth" });
-    }
+    const lastMessageId = messages[messages.length - 1]?._id;
+    if (!lastMessageId || lastMessageId === prevLastMessageIdRef.current) return;
+
+    const isFirstLoad = !prevLastMessageIdRef.current;
+    prevLastMessageIdRef.current = lastMessageId;
+    // prepending older history keeps the same last id, so it won't force a scroll
+    messageEndRef.current?.scrollIntoView({ behavior: isFirstLoad ? "auto" : "smooth" });
   }, [messages]);
 
+  // prefill the composer from AI suggestions / quick replies and focus it
+  const handlePrefill = useCallback((text) => {
+    setDraftText(text);
+    // focus after React flushes the new value
+    setTimeout(() => inputRef.current?.focus(), 0);
+  }, []);
+
   return (
-    <>
+    <div className="flex flex-col flex-1 min-h-0 relative">
       <ChatHeader />
-      <div className="flex-1 px-6 overflow-y-auto py-8">
+
+      <div className="flex-1 overflow-y-auto px-6 py-8 min-h-0">
         {messages.length > 0 && !isMessagesLoading ? (
           <div className="max-w-3xl mx-auto space-y-6">
-            {messages.map((msg) => (
-              <div
-                key={msg._id}
-                className={`chat ${msg.senderId === authUser._id ? "chat-end" : "chat-start"}`}
-              >
-                <div
-                  className={`chat-bubble relative ${
-                    msg.senderId === authUser._id
-                      ? "bg-cyan-600 text-white"
-                      : "bg-slate-800 text-slate-200"
-                  }`}
+            {hasMoreMessages && (
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={loadOlderMessages}
+                  disabled={isLoadingOlder}
+                  className="px-4 py-1.5 text-xs font-medium text-cyan-400 bg-cyan-500/10 rounded-full hover:bg-cyan-500/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {msg.image && (
-                    <img src={msg.image} alt="Shared" className="rounded-lg h-48 object-cover" />
-                  )}
-                  {msg.text && <p className="mt-2">{msg.text}</p>}
-                  <p className="text-xs mt-1 opacity-75 flex items-center gap-1">
-                    {new Date(msg.createdAt).toLocaleTimeString(undefined, {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </p>
-                </div>
+                  {isLoadingOlder ? "Loading older messages..." : "Load older messages"}
+                </button>
               </div>
-            ))}
-            {/* 👇 scroll target */}
+            )}
+            {messages.map((msg) => {
+              const isMine = msg.senderId?.toString() === authUser._id?.toString();
+              return (
+                <div key={msg._id} className={`chat ${isMine ? "chat-end" : "chat-start"}`}>
+                  <MessageBubble msg={msg} isMine={isMine} />
+                </div>
+              );
+            })}
             <div ref={messageEndRef} />
           </div>
         ) : isMessagesLoading ? (
           <MessagesLoadingSkeleton />
         ) : (
-          <NoChatHistoryPlaceholder name={selectedUser.fullName} />
+          <NoChatHistoryPlaceholder name={selectedUser.fullName} onQuickReply={handlePrefill} />
         )}
       </div>
 
-      <MessageInput />
-    </>
+      <ReplySuggestions onSelectSuggestion={handlePrefill} />
+      <MessageInput
+        text={draftText}
+        onTextChange={setDraftText}
+        inputRef={inputRef}
+      />
+    </div>
   );
 }
 

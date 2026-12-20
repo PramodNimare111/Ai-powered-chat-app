@@ -5,6 +5,9 @@
   "license": "ISC",
   "author": "",
   "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "main": "index.js",
   "scripts": {
     "dev": "nodemon src/server.js",
@@ -13,7 +16,6 @@
   "dependencies": {
     "@arcjet/inspect": "^1.4.0",
     "@arcjet/node": "^1.4.0",
-    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.0",
     "cookie-parser": "^1.4.7",
@@ -23,7 +25,6 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.5.0",
     "resend": "^6.12.2",
-    "socket": "^1.1.93",
     "socket.io": "^4.8.3"
   },
   "devDependencies": {
