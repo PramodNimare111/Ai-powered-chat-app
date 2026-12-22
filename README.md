@@ -34,6 +34,7 @@ A full-stack real-time messaging application with **AI-powered reply suggestions
 - [API Endpoints](#-api-endpoints)
 - [Security](#-security)
 - [Testing](#-testing)
+- [Deployment](#-deployment)
 - [Contributing](#-contributing)
 - [License](#-license)
 
@@ -207,8 +208,8 @@ Ai-powered-chat-app/
 
 Make sure you have the following installed:
 
-- [Node.js](https://nodejs.org/) v18 or higher
-- [npm](https://www.npmjs.com/) v9 or higher
+- [Node.js](https://nodejs.org/) v20.19+ or v22.12+ (see `engines` in `package.json`)
+- [npm](https://www.npmjs.com/) v10 or higher
 - A [MongoDB](https://www.mongodb.com/) database (local or [Atlas](https://www.mongodb.com/atlas))
 
 You will also need accounts and API keys for:
@@ -225,7 +226,7 @@ You will also need accounts and API keys for:
 
 ### Environment Variables
 
-Create a `.env` file inside the `backend/` directory:
+Use [`backend/.env.example`](backend/.env.example) as the checklist. Create a `.env` file inside the `backend/` directory and fill in real values:
 
 ```env
 # Server
@@ -319,6 +320,8 @@ npm run build
 npm start
 ```
 
+For production, set `NODE_ENV=production` and `CLIENT_URL` to the public HTTPS URL. The backend serves the React build, REST API and Socket.IO from one origin.
+
 ---
 
 ## API Endpoints
@@ -381,6 +384,60 @@ cd frontend
 npm run lint
 npm run build
 ```
+
+---
+
+## Deployment
+
+CueChat is designed to deploy as a **single Node web service**. Express serves the built React app, the `/api` routes and Socket.IO from the same origin, which keeps the HTTP-only auth cookie first-party and avoids cross-origin CORS/WebSocket issues.
+
+### 1. Production environment
+
+Use [`backend/.env.example`](backend/.env.example) as the checklist. At minimum set:
+
+| Variable | Production value |
+|---|---|
+| `NODE_ENV` | `production` |
+| `MONGO_URI` | MongoDB Atlas connection string |
+| `JWT_SECRET` | Long random secret (32+ characters) |
+| `CLIENT_URL` | Public HTTPS URL, e.g. `https://cuechat.example.com` |
+| `ARCJET_KEY` | Arcjet key (runs in LIVE mode in production) |
+| `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Image upload credentials |
+| `BREVO_API_KEY` + `EMAIL_FROM` | Verified Brevo sender for OTP + welcome emails |
+| `GROQ_API_KEY` | AI reply suggestions |
+
+Never commit `backend/.env`.
+
+### 2. Deploy on Render (recommended)
+
+The repository includes [`render.yaml`](render.yaml):
+
+1. Push the repository to GitHub.
+2. In Render, choose **New → Blueprint** and select the repository.
+3. Render reads `render.yaml` and creates the `cuechat` web service.
+4. Fill in the secret environment variables marked `sync: false` (MongoDB, Brevo, Cloudinary, Arcjet, Groq). `CLIENT_URL` can be left blank on Render because `RENDER_EXTERNAL_URL` is used automatically; set it explicitly when using a custom domain.
+5. Deploy. Render runs `npm run build`, then `npm start`, and checks `/api/health`.
+6. In MongoDB Atlas → **Network Access**, allow Render's connections (`0.0.0.0/0` for a quick start, or Render's static IPs for production).
+7. Verify:
+   - `https://your-app.onrender.com/` loads the landing page
+   - `/api/health` returns `{"status":"ok"}`
+   - Signup delivers a real OTP email
+   - Login, messaging, image upload and AI suggestions work
+
+If you use a custom domain, set `CLIENT_URL=https://your-domain.com` and redeploy so email links and CORS use the public URL.
+
+### 3. Any Node host / VPS
+
+Requirements:
+
+- Node.js **20.19+** or **22.12+**
+- Build command: `npm run build`
+- Start command: `npm start`
+- Environment variables from `backend/.env.example`
+- HTTPS in front of the app (required for secure auth cookies)
+- WebSocket support enabled at the proxy (for Socket.IO)
+
+The server listens on `PORT` (default `3000`), serves `frontend/dist` in production, and exposes `/api/health` for platform health checks.
 
 ---
 
