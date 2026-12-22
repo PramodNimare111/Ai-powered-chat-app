@@ -98,7 +98,7 @@ function MessageBubble({ msg, isMine }) {
 
   return (
     <>
-      <div className={`chat-bubble relative group ${isMine ? "bg-cyan-600 text-white" : "bg-slate-800 text-slate-200"}`}>
+      <div className={`chat-bubble group relative break-words ${isMine ? "bg-cyan-600 text-white" : "bg-slate-800 text-slate-200"}`}>
       {/* image — click to open the full-screen viewer */}
       {msg.image && (
         <button
@@ -107,12 +107,12 @@ function MessageBubble({ msg, isMine }) {
           aria-label="Open shared image in full-screen viewer"
           aria-haspopup="dialog"
           title="Click to view full size"
-          className="group/img relative block cursor-zoom-in overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+          className="group/img relative block max-w-full cursor-zoom-in overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
         >
           <img
             src={msg.image}
             alt="Shared image"
-            className="h-48 object-cover rounded-lg transition-transform duration-200 group-hover/img:scale-[1.03]"
+            className="h-40 max-w-full rounded-lg object-cover transition-transform duration-200 group-hover/img:scale-[1.03] sm:h-48"
           />
           <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-200 group-hover/img:bg-black/30 group-hover/img:opacity-100">
             <span className="flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-xs font-medium text-white shadow-lg">
@@ -145,11 +145,11 @@ function MessageBubble({ msg, isMine }) {
         })}
       </p>
 
-      {/* translate controls — visible on hover/focus, only for text messages */}
+      {/* translate controls — always visible on touch screens, hover/focus on desktop */}
       {canTranslate && (
         <div
           ref={controlsRef}
-          className="absolute bottom-1 right-1 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity"
+          className="absolute bottom-1 right-1 flex items-center gap-0.5 opacity-100 transition-opacity focus-within:opacity-100 md:opacity-0 md:group-hover:opacity-100"
         >
           {/* source language picker */}
           <div className="relative">

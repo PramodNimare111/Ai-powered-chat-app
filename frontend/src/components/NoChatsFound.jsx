@@ -16,7 +16,7 @@ function NoChatsFound() {
         </p>
       </div>
       <button
-        onClick={() => setActiveTab("contacts")}
+        onClick={() => setActiveTab("users")}
         className="px-4 py-2 text-sm text-cyan-400 bg-cyan-500/10 rounded-lg hover:bg-cyan-500/20 transition-colors"
       >
         Find contacts

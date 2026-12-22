@@ -56,9 +56,9 @@ function MessageInput({ text, onTextChange, inputRef }) {
   const canSend = (!!text.trim() || !!imagePreview) && !isSending;
 
   return (
-    <div className="p-4 border-t border-slate-700/50">
+    <div className="border-t border-slate-700/50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:p-4">
       {imagePreview && (
-        <div className="max-w-3xl mx-auto mb-3 flex items-center">
+        <div className="mx-auto mb-3 flex max-w-3xl items-center">
           <div className="relative">
             <img
               src={imagePreview}
@@ -77,17 +77,18 @@ function MessageInput({ text, onTextChange, inputRef }) {
         </div>
       )}
 
-      <form onSubmit={handleSendMessage} className="max-w-3xl mx-auto flex space-x-4">
+      <form onSubmit={handleSendMessage} className="mx-auto flex max-w-3xl items-center gap-2 sm:gap-4">
         <input
           ref={inputRef}
           type="text"
           value={text}
+          enterKeyHint="send"
           onChange={(e) => {
             onTextChange(e.target.value);
             isSoundEnabled && playRandomKeyStrokeSound();
           }}
           aria-label="Message text"
-          className="flex-1 bg-slate-800/50 text-slate-100 caret-cyan-400 placeholder-slate-400 border border-slate-700/50 rounded-lg py-2 px-4 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent"
+          className="min-w-0 flex-1 rounded-lg border border-slate-700/50 bg-slate-800/50 px-3 py-2 text-base text-slate-100 caret-cyan-400 placeholder-slate-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-cyan-500/50 sm:px-4"
           placeholder="Type your message..."
         />
 
@@ -105,7 +106,7 @@ function MessageInput({ text, onTextChange, inputRef }) {
           onClick={() => fileInputRef.current?.click()}
           aria-label="Attach image"
           title="Attach image"
-          className={`bg-slate-800/50 text-slate-400 hover:text-slate-200 rounded-lg px-4 transition-colors ${
+          className={`shrink-0 rounded-lg bg-slate-800/50 px-3 text-slate-400 transition-colors hover:text-slate-200 sm:px-4 ${
             imagePreview ? "text-cyan-500" : ""
           }`}
         >
@@ -116,7 +117,7 @@ function MessageInput({ text, onTextChange, inputRef }) {
           disabled={!canSend}
           aria-label="Send message"
           title="Send message"
-          className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white rounded-lg px-4 py-2 font-medium hover:from-cyan-600 hover:to-cyan-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          className="shrink-0 rounded-lg bg-gradient-to-r from-cyan-500 to-cyan-600 px-3.5 py-2 font-medium text-white transition-all hover:from-cyan-600 hover:to-cyan-700 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4"
         >
           {isSending ? <Loader2Icon className="w-5 h-5 animate-spin" /> : <SendIcon className="w-5 h-5" />}
         </button>

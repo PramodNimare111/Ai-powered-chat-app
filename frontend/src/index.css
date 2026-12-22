@@ -7,6 +7,17 @@ html {
   color-scheme: dark;
 }
 
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+/* avoid horizontal scroll on phones from decorative blur shapes */
+body {
+  overflow-x: hidden;
+}
+
 @keyframes lightbox-fade-in {
   from {
     opacity: 0;

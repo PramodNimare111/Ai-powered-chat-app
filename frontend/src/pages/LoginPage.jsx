@@ -15,18 +15,18 @@ function LoginPage() {
   };
 
   return (
-    <div className="w-full flex items-center justify-center p-4">
+    <div className="flex w-full items-center justify-center p-0 sm:p-4">
       <div className="relative w-full max-w-6xl">
-        <BorderAnimatedContainer className="min-h-[650px] md:min-h-[730px]">
+        <BorderAnimatedContainer className="min-h-0 md:min-h-[730px]">
           <div className="w-full flex flex-col md:flex-row">
             {/* FORM CLOUMN - LEFT SIDE */}
-            <div className="md:w-1/2 p-8 flex items-center justify-center md:border-r border-slate-600/30">
+            <div className="flex items-center justify-center border-slate-600/30 p-5 sm:p-8 md:w-1/2 md:border-r">
               <div className="w-full max-w-md">
                 {/* BRAND + HEADING */}
                 <div className="text-center mb-7">
                   <BrandLogo className="mb-6" />
 
-                  <h2 className="text-3xl font-bold text-slate-200">
+                  <h2 className="text-2xl font-bold text-slate-200 sm:text-3xl">
                     Welcome Back
                   </h2>
 

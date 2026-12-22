@@ -8,10 +8,10 @@ function ReplySuggestions({ onSelectSuggestion }) {
   const hasSuggestions = replySuggestions.length > 0;
 
   return (
-    <div className="absolute bottom-24 right-8 z-40 flex flex-col items-end gap-2">
+    <div className="absolute bottom-20 right-3 z-40 flex max-w-[calc(100%-1.5rem)] flex-col items-end gap-2 sm:bottom-24 sm:right-8">
       {/* suggestion chips - shown above the button */}
       {hasSuggestions && (
-        <div className="flex flex-col gap-2 items-end">
+        <div className="flex max-w-full flex-col items-end gap-2">
           {/* dismiss button */}
           <button
             type="button"
@@ -31,7 +31,7 @@ function ReplySuggestions({ onSelectSuggestion }) {
                 onSelectSuggestion(suggestion);
                 clearReplySuggestions();
               }}
-              className="max-w-xs text-left bg-slate-800/90 border border-cyan-500/30 text-slate-200 hover:bg-slate-700/90 hover:border-cyan-500/60 transition-all rounded-2xl px-4 py-2 text-sm shadow-lg backdrop-blur-sm"
+              className="max-w-full break-words rounded-2xl border border-cyan-500/30 bg-slate-800/90 px-4 py-2 text-left text-sm text-slate-200 shadow-lg backdrop-blur-sm transition-all hover:border-cyan-500/60 hover:bg-slate-700/90 sm:max-w-xs"
             >
               {suggestion}
             </button>

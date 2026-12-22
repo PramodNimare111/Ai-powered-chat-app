@@ -12,7 +12,7 @@ import { Toaster } from "react-hot-toast";
 
 function CenteredLayout({ children }) {
   return (
-    <div className="relative z-10 flex min-h-screen items-center justify-center p-4">
+    <div className="relative z-10 flex min-h-[100dvh] items-center justify-center p-2 sm:p-4">
       {children}
     </div>
   );

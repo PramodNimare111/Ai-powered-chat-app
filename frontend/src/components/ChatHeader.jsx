@@ -1,4 +1,4 @@
-import { XIcon } from "lucide-react";
+import { ArrowLeftIcon, XIcon } from "lucide-react";
 import useChatStore from "../store/useChatStore";
 import { useEffect } from "react";
 import useAuthStore from "../store/useAuthStore";
@@ -20,20 +20,19 @@ function ChatHeader() {
   }, [setSelectedUser]);
 
   return (
-    <div
-      className="flex justify-between items-center bg-slate-800/50 border-b
-   border-slate-700/50 max-h-[84px] px-6 flex-1"
-    >
-      <div className="flex items-center space-x-3">
-        <div className={`avatar ${isOnline ? "online" : "offline"}`}>
-          <div className="w-12 rounded-full">
+    <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-700/50 bg-slate-800/50 px-3 py-3 sm:px-6">
+      <div className="flex min-w-0 items-center space-x-3">
+        <div className={`avatar shrink-0 ${isOnline ? "online" : "offline"}`}>
+          <div className="w-10 rounded-full sm:w-12">
             <img src={selectedUser.profilePic || "/avatar.png"} alt={selectedUser.fullName} />
           </div>
         </div>
 
-        <div>
-          <h3 className="text-slate-200 font-medium">{selectedUser.fullName}</h3>
-          <p className="text-slate-400 text-sm">{isOnline ? "Online" : "Offline"}</p>
+        <div className="min-w-0">
+          <h3 className="truncate text-sm font-medium text-slate-200 sm:text-base">
+            {selectedUser.fullName}
+          </h3>
+          <p className="text-xs text-slate-400 sm:text-sm">{isOnline ? "Online" : "Offline"}</p>
         </div>
       </div>
 
@@ -42,8 +41,10 @@ function ChatHeader() {
         onClick={() => setSelectedUser(null)}
         aria-label="Close conversation"
         title="Close conversation"
+        className="shrink-0 rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-700/50 hover:text-slate-200"
       >
-        <XIcon className="w-5 h-5 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer" />
+        <ArrowLeftIcon className="size-5 md:hidden" />
+        <XIcon className="hidden size-5 md:block" />
       </button>
     </div>
   );

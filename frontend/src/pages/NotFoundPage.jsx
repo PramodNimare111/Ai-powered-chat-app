@@ -10,10 +10,10 @@ function NotFoundPage() {
   return (
     <div className="relative w-full max-w-lg">
       <BorderAnimatedContainer className="min-h-0">
-        <div className="w-full px-8 py-10 text-center sm:px-12">
+        <div className="w-full px-5 py-10 text-center sm:px-12">
           <BrandLogo className="mb-8" />
 
-          <p className="select-none bg-gradient-to-br from-cyan-200 via-cyan-400 to-blue-500 bg-clip-text text-7xl font-extrabold leading-none tracking-tight text-transparent drop-shadow-[0_0_28px_rgba(34,211,238,0.35)] sm:text-8xl">
+          <p className="select-none bg-gradient-to-br from-cyan-200 via-cyan-400 to-blue-500 bg-clip-text text-6xl font-extrabold leading-none tracking-tight text-transparent drop-shadow-[0_0_28px_rgba(34,211,238,0.35)] sm:text-8xl">
             404
           </p>
 

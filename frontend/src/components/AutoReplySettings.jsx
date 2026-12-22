@@ -25,8 +25,14 @@ function AutoReplySettings() {
       const rect = btnRef.current.getBoundingClientRect();
       // clamp so the panel never overflows the right/left edges of the viewport
       const maxLeft = Math.max(VIEWPORT_MARGIN, window.innerWidth - PANEL_WIDTH - VIEWPORT_MARGIN);
+      // keep the panel inside the viewport vertically on short screens
+      const estimatedHeight = 360;
+      const top = Math.max(
+        VIEWPORT_MARGIN,
+        Math.min(rect.bottom + 8, window.innerHeight - estimatedHeight - VIEWPORT_MARGIN)
+      );
       setPanelPos({
-        top: rect.bottom + 8,
+        top,
         left: Math.min(Math.max(rect.left, VIEWPORT_MARGIN), maxLeft),
       });
     }
@@ -68,7 +74,7 @@ function AutoReplySettings() {
   };
 
   return (
-    <div className="relative flex-1">
+    <div className="relative min-w-0 flex-1">
       {/* trigger button */}
       <button
         ref={btnRef}
@@ -76,7 +82,7 @@ function AutoReplySettings() {
         data-autoreply-btn
         aria-label="Auto-reply settings"
         aria-expanded={isOpen}
-        className={`w-full flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
+        className={`w-full flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-2 py-2 text-xs font-medium transition-colors sm:gap-2 sm:px-3 ${
           isEnabled
             ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20"
             : "border-slate-700/60 bg-slate-800/60 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200"
@@ -97,7 +103,7 @@ function AutoReplySettings() {
           <div
             data-autoreply-panel
             style={{ top: panelPos.top, left: panelPos.left }}
-            className="fixed z-[999] w-64 bg-slate-800 border border-slate-700/50 rounded-xl shadow-2xl p-4"
+            className="fixed z-[999] max-h-[calc(100dvh-1.5rem)] w-64 overflow-y-auto rounded-xl border border-slate-700/50 bg-slate-800 p-4 shadow-2xl"
           >
             {/* header row */}
             <div className="flex items-center justify-between mb-3">
@@ -151,7 +157,7 @@ function AutoReplySettings() {
               onChange={(e) => setDraftMessage(e.target.value)}
               maxLength={300}
               rows={3}
-              className="w-full bg-slate-700/50 border border-slate-600/50 rounded-lg p-3 text-slate-200 text-sm resize-none focus:outline-none focus:border-cyan-500/50 placeholder-slate-500"
+              className="w-full resize-none rounded-lg border border-slate-600/50 bg-slate-700/50 p-3 text-base text-slate-200 placeholder-slate-500 focus:border-cyan-500/50 focus:outline-none sm:text-sm"
               placeholder="Type your away message..."
             />
             <div className="flex items-center justify-between mt-1">

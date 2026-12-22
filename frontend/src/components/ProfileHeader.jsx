@@ -33,7 +33,7 @@ function ProfileHeader() {
   };
 
   return (
-    <div className="p-4 border-b border-slate-700/50 space-y-3">
+    <div className="space-y-3 border-b border-slate-700/50 p-3 sm:p-4">
       {/* TOP ROW: avatar + name/status + logout */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
@@ -96,7 +96,7 @@ function ProfileHeader() {
           type="button"
           aria-label={isSoundEnabled ? "Disable sound effects" : "Enable sound effects"}
           title={isSoundEnabled ? "Disable sound effects" : "Enable sound effects"}
-          className={`flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
+          className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-2 py-2 text-xs font-medium transition-colors sm:gap-2 sm:px-3 ${
             isSoundEnabled
               ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20"
               : "border-slate-700/60 bg-slate-800/60 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200"
