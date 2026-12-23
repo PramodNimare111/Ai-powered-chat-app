@@ -45,12 +45,6 @@ function ChatsList() {
             </div>
             <div className="min-w-0 flex-1">
               <h4 className="truncate font-medium text-slate-200">{chat.fullName}</h4>
-              {isOnline && (
-                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-emerald-400">
-                  <span className="inline-block size-1.5 rounded-full bg-emerald-400" />
-                  Online
-                </p>
-              )}
             </div>
           </div>
         );

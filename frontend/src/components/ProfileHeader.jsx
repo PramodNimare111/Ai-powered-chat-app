@@ -54,12 +54,6 @@ function ProfileHeader() {
                 <span className="text-white text-[10px] font-medium">Change</span>
               </div>
             </button>
-            <span
-              aria-label="Online"
-              title="Online"
-              className="pointer-events-none absolute bottom-0 right-0 size-3 rounded-full border-2 border-slate-800 bg-emerald-400"
-            />
-
             <input
               type="file"
               accept="image/*"

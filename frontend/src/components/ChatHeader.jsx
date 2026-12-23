@@ -44,12 +44,9 @@ function ChatHeader() {
           <h3 className="truncate text-sm font-medium text-slate-200 sm:text-base">
             {selectedUser.fullName}
           </h3>
-          <p className="flex items-center gap-1.5 text-xs text-slate-400 sm:text-sm">
-            <span
-              className={`inline-block size-1.5 rounded-full ${
-                isOnline ? "bg-emerald-400" : "bg-slate-500"
-              }`}
-            />
+          <p
+            className={`text-xs sm:text-sm ${isOnline ? "text-emerald-400" : "text-slate-400"}`}
+          >
             {isOnline ? "Online" : "Offline"}
           </p>
         </div>
