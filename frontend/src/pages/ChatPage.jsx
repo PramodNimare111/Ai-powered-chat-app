@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import useChatStore from "../store/useChatStore";
 
 import BorderAnimatedContainer from "../components/BorderAnimatedContainer";
@@ -11,8 +12,15 @@ import NoConversationPlaceholder from "../components/NoConversationPlaceholder";
 function ChatPage() {
   const { activeTab, selectedUser } = useChatStore();
 
+  // Keep the page itself locked; only the message list and sidebar scroll.
+  useEffect(() => {
+    document.body.classList.add("chat-locked");
+    window.scrollTo(0, 0);
+    return () => document.body.classList.remove("chat-locked");
+  }, []);
+
   return (
-    <div className="relative h-[calc(100dvh-1rem)] w-full max-w-6xl sm:h-[calc(100dvh-2rem)]">
+    <div className="relative h-full w-full max-w-6xl">
       <BorderAnimatedContainer>
         {/* LEFT SIDE — full-width on phones, fixed sidebar on md+ */}
         <div
@@ -23,7 +31,7 @@ function ChatPage() {
           <ProfileHeader />
           <ActiveTabSwitch />
 
-          <div className="flex-1 overflow-y-auto p-3 space-y-2 min-h-0 sm:p-4">
+          <div className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-2 min-h-0 sm:p-4">
             {activeTab === "chats" ? <ChatsList /> : <ContactList />}
           </div>
         </div>

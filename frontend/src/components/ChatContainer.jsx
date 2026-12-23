@@ -54,7 +54,7 @@ function ChatContainer() {
     <div className="flex flex-col flex-1 min-h-0 relative">
       <ChatHeader />
 
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 sm:px-6 sm:py-8">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-3 py-4 sm:px-6 sm:py-8">
         {messages.length > 0 && !isMessagesLoading ? (
           <div className="mx-auto max-w-3xl space-y-4 sm:space-y-6">
             {hasMoreMessages && (

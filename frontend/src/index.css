@@ -18,6 +18,25 @@ body {
   overflow-x: hidden;
 }
 
+/* On the chat route the page is locked; only inner panels scroll. */
+body.chat-locked {
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Keep typed text readable even if mobile browsers try to force dark/auto colours. */
+.chat-input {
+  color: #f1f5f9;
+  -webkit-text-fill-color: #f1f5f9;
+  caret-color: #22d3ee;
+}
+
+.chat-input::placeholder {
+  color: #94a3b8;
+  -webkit-text-fill-color: #94a3b8;
+}
+
 @keyframes lightbox-fade-in {
   from {
     opacity: 0;

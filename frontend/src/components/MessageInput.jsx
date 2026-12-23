@@ -88,7 +88,7 @@ function MessageInput({ text, onTextChange, inputRef }) {
             isSoundEnabled && playRandomKeyStrokeSound();
           }}
           aria-label="Message text"
-          className="min-w-0 flex-1 rounded-lg border border-slate-700/50 bg-slate-800/50 px-3 py-2 text-base text-slate-100 caret-cyan-400 placeholder-slate-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-cyan-500/50 sm:px-4"
+          className="chat-input min-w-0 flex-1 rounded-lg border border-slate-700/50 bg-slate-800/50 px-3 py-2 text-base text-slate-100 caret-cyan-400 placeholder-slate-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-cyan-500/50 sm:px-4"
           placeholder="Type your message..."
         />
 

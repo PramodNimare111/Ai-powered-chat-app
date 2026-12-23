@@ -38,7 +38,7 @@ function ProfileHeader() {
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           {/* AVATAR */}
-          <div className="avatar online shrink-0">
+          <div className="relative shrink-0">
             <button
               type="button"
               aria-label="Change profile picture"
@@ -54,6 +54,11 @@ function ProfileHeader() {
                 <span className="text-white text-[10px] font-medium">Change</span>
               </div>
             </button>
+            <span
+              aria-label="Online"
+              title="Online"
+              className="pointer-events-none absolute bottom-0 right-0 size-3 rounded-full border-2 border-slate-800 bg-emerald-400"
+            />
 
             <input
               type="file"
