@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import useChatStore from "../store/useChatStore";
 import UsersLoadingSkeleton from "./UsersLoadingSkeleton";
 import NoChatsFound from "./NoChatsFound";
@@ -6,12 +6,26 @@ import useAuthStore from "../store/useAuthStore";
 import { isUserOnline } from "../lib/presence";
 
 function ChatsList() {
-  const { getMyChatPartners, chats, isUsersLoading, setSelectedUser } = useChatStore();
+  const { getMyChatPartners, chats, isUsersLoading, setSelectedUser, selectedUser } =
+    useChatStore();
   const { onlineUsers } = useAuthStore();
+  const hadSelectedUser = useRef(false);
 
   useEffect(() => {
     getMyChatPartners();
   }, [getMyChatPartners]);
+
+  // when a conversation is closed, refetch so the list reflects the latest order
+  useEffect(() => {
+    if (selectedUser) {
+      hadSelectedUser.current = true;
+      return;
+    }
+    if (hadSelectedUser.current) {
+      hadSelectedUser.current = false;
+      getMyChatPartners();
+    }
+  }, [selectedUser, getMyChatPartners]);
 
   if (isUsersLoading) return <UsersLoadingSkeleton />;
   if (chats.length === 0) return <NoChatsFound />;

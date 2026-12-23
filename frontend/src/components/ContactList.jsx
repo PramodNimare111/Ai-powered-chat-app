@@ -1,16 +1,30 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import useChatStore from "../store/useChatStore";
 import UsersLoadingSkeleton from "./UsersLoadingSkeleton";
 import useAuthStore from "../store/useAuthStore";
 import { isUserOnline } from "../lib/presence";
 
 function ContactList() {
-  const { getAllContacts, allContacts, setSelectedUser, isUsersLoading } = useChatStore();
+  const { getAllContacts, allContacts, setSelectedUser, isUsersLoading, selectedUser } =
+    useChatStore();
   const { onlineUsers } = useAuthStore();
+  const hadSelectedUser = useRef(false);
 
   useEffect(() => {
     getAllContacts();
   }, [getAllContacts]);
+
+  // when a conversation is closed, refetch so the list reflects the latest order
+  useEffect(() => {
+    if (selectedUser) {
+      hadSelectedUser.current = true;
+      return;
+    }
+    if (hadSelectedUser.current) {
+      hadSelectedUser.current = false;
+      getAllContacts();
+    }
+  }, [selectedUser, getAllContacts]);
 
   if (isUsersLoading) return <UsersLoadingSkeleton />;
 
