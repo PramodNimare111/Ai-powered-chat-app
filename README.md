@@ -188,7 +188,7 @@ Ai-powered-chat-app/
 │       ├── hooks/
 │       │   └── useKeyboardSound.js       # Randomized keystroke audio hook
 │       ├── pages/
-│       │   ├── HomePage.jsx              # Public landing page (hero, features, security)
+│       │   ├── HomePage.jsx              # Public landing page (hero + three highlights)
 │       │   ├── ChatPage.jsx              # Main chat layout (/chat)
 │       │   ├── LoginPage.jsx             # Login form
 │       │   ├── NotFoundPage.jsx          # Branded 404 page for unknown routes
