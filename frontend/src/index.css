@@ -278,9 +278,11 @@ body {
   filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.28));
 }
 
-.home-maker strong {
-  color: #1b334a;
-  font-weight: 650;
+.home-maker-credit {
+  color: #0d6e86;
+  font-size: 1.12em;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 /* taped-in sketch + scribbled slips (stacked layout for phones / tablets) */

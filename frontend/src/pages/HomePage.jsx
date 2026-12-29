@@ -135,7 +135,7 @@ function HomePage() {
                 <BrandMark />
               </span>
               <p>
-                <strong>Made by Pramod Nimare.</strong>
+                <strong className="home-maker-credit font-hand">Made by Pramod Nimare.</strong>
               </p>
             </div>
           </section>
