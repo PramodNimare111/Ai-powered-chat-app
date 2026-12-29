@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
-import BrandLogo from "../components/BrandLogo";
+import BrandLogo, { BrandMark } from "../components/BrandLogo";
 import useAuthStore from "../store/useAuthStore";
 
 const littleThings = [
@@ -128,6 +128,15 @@ function HomePage() {
                 </svg>
                 a minute, promise
               </span>
+            </div>
+
+            <div className="home-maker">
+              <span className="home-maker-stamp" aria-hidden="true">
+                <BrandMark />
+              </span>
+              <p>
+                <strong>Made by Pramod Nimare.</strong>
+              </p>
             </div>
           </section>
 

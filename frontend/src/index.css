@@ -248,6 +248,41 @@ body {
   overflow: visible;
 }
 
+.home-maker {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.45rem, 0.9vw, 0.65rem);
+  margin-top: clamp(0.7rem, 2vh, 1.3rem);
+  padding-top: clamp(0.5rem, 1.3vh, 0.85rem);
+  border-top: 1px dashed rgba(21, 42, 63, 0.24);
+  color: #4b5f72;
+  font-size: clamp(0.7rem, 0.2vw + 0.62rem, 0.82rem);
+  line-height: 1.35;
+}
+
+.home-maker-stamp {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: clamp(1.7rem, 3.3vh, 2.15rem);
+  height: clamp(1.7rem, 3.3vh, 2.15rem);
+  background: #10243a;
+  border-radius: 50%;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: rotate(-7deg);
+}
+
+.home-maker-stamp svg {
+  width: 72%;
+  height: 72%;
+  filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.28));
+}
+
+.home-maker strong {
+  color: #1b334a;
+  font-weight: 650;
+}
+
 /* taped-in sketch + scribbled slips (stacked layout for phones / tablets) */
 .home-lower {
   display: flex;
@@ -546,6 +581,7 @@ body {
     transform: rotate(-0.8deg);
   }
 
+  .home-maker,
   .home-scraps {
     display: none;
   }
