@@ -167,12 +167,12 @@ function HomePage() {
               aria-labelledby="features-heading"
               className="home-scraps"
             >
-              <h2 id="features-heading" className="sr-only">
-                Little things CueChat does
+              <h2 id="features-heading" className="home-notes-title font-hand">
+                little things, built in
               </h2>
               <ul className="home-scraps-list">
-                {littleThings.map((item, index) => (
-                  <li key={item.full} className={`home-scrap home-scrap-${index + 1}`}>
+                {littleThings.map((item) => (
+                  <li key={item.full} className="home-scrap">
                     <span className="home-scrap-short font-hand">{item.short}</span>
                     <span className="home-scrap-full font-hand">{item.full}</span>
                   </li>
