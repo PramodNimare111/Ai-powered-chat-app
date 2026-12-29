@@ -18,13 +18,14 @@ body {
   overflow-x: hidden;
 }
 
-/* Home page surface: dotted notebook paper with a soft wash of cyan in the corner. */
+/* Home page surface: a dark desk under a dotted notebook sheet, warm lamp glow + cyan corner. */
 .home-surface {
   background-color: #0c1828;
   background-image:
-    radial-gradient(760px 520px at 84% 18%, rgba(30, 78, 100, 0.42), transparent 68%),
-    radial-gradient(rgba(125, 211, 252, 0.15) 1px, transparent 1px);
-  background-size: auto, 24px 24px;
+    radial-gradient(880px 620px at 16% 42%, rgba(251, 191, 36, 0.075), transparent 66%),
+    radial-gradient(760px 520px at 84% 16%, rgba(30, 78, 100, 0.42), transparent 68%),
+    radial-gradient(rgba(125, 211, 252, 0.16) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
 }
 
 .home-grain {
@@ -54,51 +55,169 @@ body {
   min-height: 0;
 }
 
-.home-hero {
-  display: grid;
-  flex: 1 1 auto;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(0.5rem, 1.8vh, 1.5rem);
-  width: 100%;
-  max-width: 1180px;
-  min-height: 0;
-  margin: 0 auto;
-  padding: clamp(0.5rem, 2.2vh, 3.5rem) 1rem;
+/* ---- Home page: a taped paper note, a taped-in sketch, scribbled margin slips ---- */
+
+.home-header {
+  position: relative;
+  z-index: 40;
+  flex: 0 0 auto;
 }
 
-.home-copy {
+.home-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: 1240px;
+  height: clamp(3.5rem, 8.2vh, 4.4rem);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2.25rem);
+}
+
+.home-header-aside {
+  display: none;
+  margin-right: auto;
+  margin-left: clamp(0.75rem, 1.6vw, 1.35rem);
+  color: #6f9fb2;
+  font-size: clamp(0.7rem, 0.25vw + 0.6rem, 0.84rem);
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-2.5deg);
+  transform-origin: left center;
+}
+
+@media (min-width: 768px) {
+  .home-header-aside {
+    display: inline;
+  }
+}
+
+.home-collage {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(0.45rem, 1.8vh, 1rem);
+  width: 100%;
+  max-width: 1240px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(0.35rem, 1.4vh, 0.9rem) clamp(1rem, 3vw, 1.5rem)
+    clamp(0.45rem, 1.6vh, 0.9rem);
+}
+
+/* paper note */
+.home-note {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  align-self: center;
+  width: 100%;
+  max-width: 34rem;
   min-width: 0;
+  padding: clamp(0.9rem, 2.4vw, 1.45rem) clamp(1rem, 3.4vw, 1.85rem)
+    clamp(0.85rem, 2.2vw, 1.35rem);
+  color: #152a3f;
+  background-color: #f3ead8;
+  background-image:
+    radial-gradient(130% 90% at 18% 0%, rgba(255, 255, 255, 0.6), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 58%, rgba(196, 170, 128, 0.15) 100%);
+  border-radius: 4px 6px 5px 3px;
+  box-shadow: 0 1.25rem 2.6rem rgba(2, 8, 18, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transform: rotate(-0.85deg);
+}
+
+.home-note::before {
+  content: "";
+  position: absolute;
+  inset: 9px -6px -6px 8px;
+  z-index: -1;
+  background: #e5d9c2;
+  border-radius: 3px 5px 4px 2px;
+  box-shadow: 0 0.9rem 1.8rem rgba(2, 8, 18, 0.3);
+  transform: rotate(1.6deg);
+}
+
+.home-tape {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  pointer-events: none;
+}
+
+.home-tape-note {
+  top: -0.5rem;
+  left: 50%;
+  width: clamp(4.4rem, 24%, 6.4rem);
+  height: clamp(0.95rem, 2.2vh, 1.35rem);
+  background-color: rgba(226, 208, 168, 0.9);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.2) 0 6px,
+    rgba(120, 90, 40, 0.07) 6px 7px
+  );
+  box-shadow: 0 1px 3px rgba(2, 8, 18, 0.3);
+  clip-path: polygon(0 14%, 3% 0, 97% 3%, 100% 0, 99% 86%, 96% 100%, 4% 96%, 1% 100%);
+  transform: translateX(-50%) rotate(-2.4deg);
 }
 
 .home-kicker {
-  margin-bottom: clamp(0.375rem, 0.8vh, 0.9rem);
-  font-size: clamp(0.875rem, 0.22vw + 0.78rem, 1.1875rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 clamp(0.28rem, 0.7vh, 0.55rem);
+  color: #0d6e86;
+  font-size: clamp(0.8rem, 0.28vw + 0.7rem, 1.04rem);
   line-height: 1;
+  transform: rotate(-1.8deg);
+  transform-origin: left center;
+}
+
+.home-kicker-star {
+  flex: 0 0 auto;
+  width: 0.85em;
+  height: 0.85em;
+  transform: rotate(8deg);
 }
 
 .home-title {
-  font-size: clamp(1.9rem, min(9.5vw, 6.4vh), 4.625rem);
+  margin: 0;
+  color: #0f2338;
+  font-size: clamp(1.85rem, 10.4vw, 3.3rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: #f5efe4;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.home-title-mark {
+  position: relative;
+  display: inline-block;
+}
+
+.home-title-scribble {
+  position: absolute;
+  left: 0.01em;
+  bottom: -0.14em;
+  width: 102%;
+  height: 0.2em;
+  overflow: visible;
 }
 
 .home-lead {
-  max-width: 520px;
-  margin-top: clamp(0.6rem, 1.8vh, 2rem);
-  font-size: clamp(0.875rem, 0.55vw + 0.6rem, 1.15625rem);
+  max-width: 33rem;
+  margin: clamp(0.5rem, 1.4vh, 0.95rem) 0 0;
+  color: #384c5f;
+  font-size: clamp(0.86rem, 0.3vw + 0.72rem, 1.04rem);
   line-height: 1.55;
-  color: #a9b8c8;
 }
 
 .home-actions {
   display: flex;
   align-items: center;
   gap: clamp(0.5rem, 1.2vw, 0.9rem);
-  margin-top: clamp(0.65rem, 2.2vh, 2rem);
+  margin-top: clamp(0.75rem, 2.2vh, 1.35rem);
 }
 
 .home-btn-primary {
@@ -106,137 +225,457 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: clamp(0.5rem, 1.1vh, 0.875rem) clamp(0.75rem, 1.4vw, 1.45rem);
-  border-radius: 10px;
+  padding: clamp(0.46rem, 1.05vh, 0.78rem) clamp(0.85rem, 1.4vw, 1.3rem);
   background-color: #22d3ee;
   color: #06212b;
-  font-size: clamp(0.8125rem, 0.35vw + 0.7rem, 0.96875rem);
+  font-size: clamp(0.82rem, 0.3vw + 0.72rem, 0.96rem);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: background-color 150ms ease;
+  border-radius: 9px 11px 10px 8px;
+  box-shadow: 2px 3px 0 rgba(12, 24, 40, 0.82);
+  transform: rotate(-0.6deg);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
 }
 
 .home-btn-primary:hover {
   background-color: #67e8f9;
+  box-shadow: 3px 4px 0 rgba(12, 24, 40, 0.82);
+  transform: rotate(0deg) translate(-1px, -1px);
+}
+
+.home-cta-aside {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  color: #0d6e86;
+  font-size: clamp(0.68rem, 0.22vw + 0.6rem, 0.82rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: rotate(-2.5deg);
+}
+
+.home-cta-aside svg {
+  flex: 0 0 auto;
+  width: 1.9em;
+  height: 1.25em;
+  overflow: visible;
 }
 
 .home-maker {
   display: flex;
-  align-items: center;
-  gap: clamp(0.5rem, 1vh, 0.75rem);
-  max-width: 460px;
-  margin-top: clamp(0.6rem, 2vh, 2.25rem);
-  font-size: clamp(0.6875rem, 0.25vw + 0.62rem, 0.84375rem);
+  align-items: flex-start;
+  gap: clamp(0.45rem, 0.9vw, 0.65rem);
+  max-width: 31rem;
+  margin-top: clamp(0.7rem, 2vh, 1.3rem);
+  padding-top: clamp(0.5rem, 1.3vh, 0.85rem);
+  border-top: 1px dashed rgba(21, 42, 63, 0.24);
+  color: #4b5f72;
+  font-size: clamp(0.68rem, 0.2vw + 0.6rem, 0.79rem);
   line-height: 1.45;
-  color: #8fa2b5;
 }
 
-.home-maker img {
+.home-maker-stamp {
+  display: grid;
   flex: 0 0 auto;
-  width: clamp(1.5rem, 3.4vh, 2.375rem);
-  height: clamp(1.5rem, 3.4vh, 2.375rem);
-  object-fit: contain;
+  place-items: center;
+  width: clamp(1.7rem, 3.3vh, 2.15rem);
+  height: clamp(1.7rem, 3.3vh, 2.15rem);
+  background: #10243a;
+  border-radius: 50%;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: rotate(-7deg);
 }
 
-.home-art {
+.home-maker-stamp svg {
+  width: 72%;
+  height: 72%;
+  filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.28));
+}
+
+.home-maker strong {
+  color: #1b334a;
+  font-weight: 650;
+}
+
+.home-maker p {
+  text-wrap: pretty;
+}
+
+.home-ps {
+  margin-right: 0.18em;
+  color: #0d6e86;
+  font-size: 1.06em;
+}
+
+/* taped-in sketch + scribbled slips (stacked layout for phones / tablets) */
+.home-lower {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
+  gap: clamp(0.65rem, 3.4vw, 1.6rem);
+  width: 100%;
+  min-width: 0;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.home-sketch {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
   min-height: 0;
 }
 
-.home-art img {
-  display: block;
-  width: auto;
-  height: auto;
+.home-sketch-frame {
+  position: relative;
+  width: clamp(
+    7rem,
+    min(42vw, calc((100dvh - 27rem) * 0.75)),
+    16rem
+  );
   max-width: 100%;
-  max-height: 100%;
-  border-radius: 1.25rem;
-  transform: rotate(1deg);
-  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  padding: clamp(0.34rem, 0.9vh, 0.6rem) clamp(0.34rem, 1vw, 0.6rem)
+    clamp(0.28rem, 0.7vh, 0.45rem);
+  background-color: #efe5d2;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.5), transparent 55%);
+  border-radius: 3px 5px 4px 2px;
+  box-shadow: 0 1.1rem 2.2rem rgba(2, 8, 18, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: rotate(-1.8deg);
 }
 
-.home-facts {
-  flex: 0 0 auto;
+.home-tape-sketch {
+  top: -0.45rem;
+  left: 50%;
+  width: clamp(3.2rem, 42%, 4.9rem);
+  height: clamp(0.85rem, 2vh, 1.2rem);
+  background-color: rgba(125, 211, 252, 0.68);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.3) 0 5px,
+    transparent 5px 9px
+  );
+  box-shadow: 0 1px 3px rgba(2, 8, 18, 0.28);
+  clip-path: polygon(0 10%, 4% 0, 96% 4%, 100% 0, 99% 88%, 95% 100%, 4% 95%, 1% 100%);
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.home-sketch-img img {
+  display: block;
   width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 1rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: saturate(0.9) contrast(0.97);
 }
 
-.home-facts-inner {
+.home-sketch-caption {
+  margin: clamp(0.22rem, 0.6vh, 0.42rem) 0 0;
+  color: #2c4a61;
+  font-size: clamp(0.64rem, 0.24vw + 0.56rem, 0.82rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.home-scraps {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 17.5rem;
+}
+
+.home-scraps-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.16rem, 0.7vh, 0.38rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-scrap {
+  display: inline-flex;
   align-items: center;
-  gap: 0.35rem 0.75rem;
-  padding: clamp(0.4rem, 1vh, 0.85rem) 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: clamp(0.6875rem, 0.3vw + 0.6rem, 0.875rem);
-  line-height: 1.25;
-  color: #8fa2b5;
+  max-width: 100%;
+  padding: clamp(0.2rem, 0.55vh, 0.34rem) clamp(0.45rem, 1.5vw, 0.68rem);
+  color: #1b3147;
+  background-color: #f1e6d0;
+  font-size: clamp(0.68rem, 0.2vw + 0.58rem, 0.82rem);
+  line-height: 1.2;
+  border-radius: 2px 4px 3px 2px;
+  box-shadow: 0 5px 12px rgba(2, 8, 18, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
-@media (min-width: 640px) {
-  .home-facts {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-
-  .home-facts-inner {
-    gap: 0.35rem 0.9rem;
-  }
+.home-scrap-full {
+  display: none;
 }
 
-@media (min-width: 860px) {
-  .home-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(280px, 38vw, 480px));
-    grid-template-rows: minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 4.875rem);
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-
-  .home-art {
-    justify-content: flex-end;
-  }
+.home-scrap-short {
+  display: inline;
 }
 
-@media (min-width: 1024px) {
-  .home-facts-inner {
+.home-scrap-1 {
+  margin-left: 0;
+  background-color: #f3e6c8;
+  transform: rotate(-1.8deg);
+}
+
+.home-scrap-2 {
+  margin-left: 0.42rem;
+  background-color: #d9eff2;
+  transform: rotate(1.4deg);
+}
+
+.home-scrap-3 {
+  margin-left: 0.1rem;
+  background-color: #f3e1d0;
+  transform: rotate(-1.1deg);
+}
+
+.home-scrap-4 {
+  margin-left: 0.62rem;
+  background-color: #e8ecd2;
+  transform: rotate(1.7deg);
+}
+
+.home-scrap-5 {
+  margin-left: 0.24rem;
+  background-color: #dfe9f2;
+  transform: rotate(-1.4deg);
+}
+
+/* Desktop / large tablet: paper note overlaps a taped-in sketch, slips run along the desk edge */
+@media (min-width: 960px) {
+  .home-collage {
+    display: grid;
+    grid-template-areas:
+      "note sketch"
+      "scraps scraps";
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    align-content: stretch;
+    gap: 0;
+    padding: clamp(0.3rem, 1.5vh, 1rem) clamp(1.5rem, 3.2vw, 2.5rem) 0;
+  }
+
+  .home-lower {
+    display: contents;
+  }
+
+  .home-note {
+    grid-area: note;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, 37rem);
+    max-width: none;
+    padding: clamp(1.15rem, 2.4vh, 1.85rem) clamp(1.4rem, 2.4vw, 2.35rem)
+      clamp(1rem, 2.2vh, 1.65rem);
+    transform: rotate(-1.1deg);
+  }
+
+  .home-kicker {
+    margin-bottom: clamp(0.3rem, 0.75vh, 0.55rem);
+    font-size: clamp(0.84rem, 0.26vw + 0.72rem, 1.04rem);
+  }
+
+  .home-title {
+    font-size: clamp(2.4rem, min(8.4vw, 8vh), 4.75rem);
+    line-height: 0.97;
+  }
+
+  .home-lead {
+    margin-top: clamp(0.55rem, 1.4vh, 1rem);
+    font-size: clamp(0.88rem, 0.34vw + 0.72rem, 1.05rem);
+  }
+
+  .home-actions {
+    margin-top: clamp(0.8rem, 2.2vh, 1.4rem);
+  }
+
+  .home-cta-aside {
+    display: inline-flex;
+  }
+
+  .home-maker {
+    margin-top: clamp(0.75rem, 2vh, 1.3rem);
+    padding-top: clamp(0.5rem, 1.4vh, 0.9rem);
+  }
+
+  .home-sketch {
+    grid-area: sketch;
+    align-self: center;
+    justify-self: start;
+    margin-left: clamp(-2.2rem, -2vw, -0.8rem);
+  }
+
+  .home-sketch-frame {
+    width: clamp(
+      15rem,
+      min(31vw, calc((100dvh - 14rem) * 0.8)),
+      27rem
+    );
+    transform: rotate(1.8deg);
+  }
+
+  .home-sketch-caption {
+    margin-top: clamp(0.3rem, 0.8vh, 0.5rem);
+    font-size: clamp(0.7rem, 0.24vw + 0.6rem, 0.84rem);
+  }
+
+  .home-scraps {
+    grid-area: scraps;
+    align-self: end;
+    width: 100%;
+    max-width: none;
+    padding: clamp(0.3rem, 1vh, 0.7rem) 0 clamp(0.5rem, 1.5vh, 0.95rem);
+  }
+
+  .home-scraps-list {
+    flex-direction: row;
     flex-wrap: nowrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.35rem 1rem;
+    gap: clamp(0.45rem, 1.25vw, 1rem);
+  }
+
+  .home-scraps-list .home-scrap {
+    margin-left: 0;
+    padding: clamp(0.3rem, 0.8vh, 0.48rem) clamp(0.5rem, 0.85vw, 0.76rem);
+    font-size: clamp(0.7rem, 0.22vw + 0.6rem, 0.82rem);
+  }
+
+  .home-scraps-list .home-scrap-1 {
+    transform: rotate(-1.4deg) translateY(2px);
+  }
+
+  .home-scraps-list .home-scrap-2 {
+    transform: rotate(1.2deg) translateY(-3px);
+  }
+
+  .home-scraps-list .home-scrap-3 {
+    transform: rotate(-0.8deg) translateY(3px);
+  }
+
+  .home-scraps-list .home-scrap-4 {
+    transform: rotate(1.5deg) translateY(-2px);
+  }
+
+  .home-scraps-list .home-scrap-5 {
+    transform: rotate(-1.1deg) translateY(2px);
   }
 }
 
-/* Short screens: trim secondary notes so the artwork still gets room. */
-@media (max-height: 700px) {
+@media (min-width: 1200px) {
+  .home-scrap-full {
+    display: inline;
+  }
+
+  .home-scrap-short {
+    display: none;
+  }
+}
+
+/* Shorter windows: keep the essentials, drop the postscript so the note breathes. */
+@media (max-height: 640px) {
   .home-maker {
     display: none;
   }
 }
 
+/* Short landscape screens: note + sketch side by side, slips tucked away. */
 @media (max-height: 540px) and (min-width: 480px) {
-  .home-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(42vw, 56vh));
-    grid-template-rows: minmax(0, 1fr);
-    gap: 0.75rem;
-    padding: 0.5rem 1rem;
+  .home-header-inner {
+    height: 3rem;
   }
 
-  .home-art {
-    justify-content: flex-end;
+  .home-header-aside {
+    display: none;
+  }
+
+  .home-collage {
+    display: grid;
+    grid-template-areas: "note sketch";
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+    padding: 0.35rem 1rem 0.5rem;
+  }
+
+  .home-lower {
+    display: contents;
+  }
+
+  .home-note {
+    grid-area: note;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, 30rem);
+    max-width: none;
+    padding: 0.7rem 0.9rem;
+    transform: rotate(-0.8deg);
+  }
+
+  .home-maker,
+  .home-scraps {
+    display: none;
+  }
+
+  .home-kicker {
+    margin-bottom: 0.2rem;
+    font-size: 0.78rem;
   }
 
   .home-title {
-    font-size: clamp(1.65rem, min(8vw, 7vh), 2.75rem);
+    font-size: clamp(1.5rem, min(6.8vw, 8.6vh), 2.6rem);
   }
 
-  .home-facts {
+  .home-lead {
+    margin-top: 0.45rem;
+    font-size: clamp(0.72rem, 0.28vw + 0.6rem, 0.86rem);
+    line-height: 1.4;
+  }
+
+  .home-actions {
+    margin-top: 0.55rem;
+  }
+
+  .home-btn-primary {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+    box-shadow: 1px 2px 0 rgba(12, 24, 40, 0.82);
+  }
+
+  .home-cta-aside {
     display: none;
+  }
+
+  .home-sketch {
+    grid-area: sketch;
+    align-self: center;
+    justify-self: start;
+    margin-left: clamp(-1.25rem, -1.5vw, -0.5rem);
+  }
+
+  .home-sketch-frame {
+    width: min(100%, clamp(7rem, calc((100dvh - 7.25rem) * 0.8), 17rem));
+    padding: 0.35rem 0.35rem 0.2rem;
+    transform: rotate(1.5deg);
+  }
+
+  .home-sketch-caption {
+    margin-top: 0.18rem;
+    font-size: 0.6rem;
   }
 }
 
