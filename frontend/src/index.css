@@ -75,24 +75,6 @@ body {
   padding: 0 clamp(1rem, 3vw, 2.25rem);
 }
 
-.home-header-aside {
-  display: none;
-  margin-right: auto;
-  margin-left: clamp(0.75rem, 1.6vw, 1.35rem);
-  color: #6f9fb2;
-  font-size: clamp(0.7rem, 0.25vw + 0.6rem, 0.84rem);
-  line-height: 1;
-  white-space: nowrap;
-  transform: rotate(-2.5deg);
-  transform-origin: left center;
-}
-
-@media (min-width: 768px) {
-  .home-header-aside {
-    display: inline;
-  }
-}
-
 .home-collage {
   display: flex;
   flex: 1 1 auto;
@@ -264,52 +246,6 @@ body {
   width: 1.9em;
   height: 1.25em;
   overflow: visible;
-}
-
-.home-maker {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(0.45rem, 0.9vw, 0.65rem);
-  max-width: 31rem;
-  margin-top: clamp(0.7rem, 2vh, 1.3rem);
-  padding-top: clamp(0.5rem, 1.3vh, 0.85rem);
-  border-top: 1px dashed rgba(21, 42, 63, 0.24);
-  color: #4b5f72;
-  font-size: clamp(0.68rem, 0.2vw + 0.6rem, 0.79rem);
-  line-height: 1.45;
-}
-
-.home-maker-stamp {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: clamp(1.7rem, 3.3vh, 2.15rem);
-  height: clamp(1.7rem, 3.3vh, 2.15rem);
-  background: #10243a;
-  border-radius: 50%;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
-  transform: rotate(-7deg);
-}
-
-.home-maker-stamp svg {
-  width: 72%;
-  height: 72%;
-  filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.28));
-}
-
-.home-maker strong {
-  color: #1b334a;
-  font-weight: 650;
-}
-
-.home-maker p {
-  text-wrap: pretty;
-}
-
-.home-ps {
-  margin-right: 0.18em;
-  color: #0d6e86;
-  font-size: 1.06em;
 }
 
 /* taped-in sketch + scribbled slips (stacked layout for phones / tablets) */
@@ -506,11 +442,6 @@ body {
     display: inline-flex;
   }
 
-  .home-maker {
-    margin-top: clamp(0.75rem, 2vh, 1.3rem);
-    padding-top: clamp(0.5rem, 1.4vh, 0.9rem);
-  }
-
   .home-sketch {
     grid-area: sketch;
     align-self: center;
@@ -585,21 +516,10 @@ body {
   }
 }
 
-/* Shorter windows: keep the essentials, drop the postscript so the note breathes. */
-@media (max-height: 640px) {
-  .home-maker {
-    display: none;
-  }
-}
-
 /* Short landscape screens: note + sketch side by side, slips tucked away. */
 @media (max-height: 540px) and (min-width: 480px) {
   .home-header-inner {
     height: 3rem;
-  }
-
-  .home-header-aside {
-    display: none;
   }
 
   .home-collage {
@@ -626,7 +546,6 @@ body {
     transform: rotate(-0.8deg);
   }
 
-  .home-maker,
   .home-scraps {
     display: none;
   }

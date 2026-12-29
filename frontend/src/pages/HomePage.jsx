@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
-import BrandLogo, { BrandMark } from "../components/BrandLogo";
+import BrandLogo from "../components/BrandLogo";
 import useAuthStore from "../store/useAuthStore";
 
 const littleThings = [
@@ -31,10 +31,6 @@ function HomePage() {
           <Link to="/" aria-label="CueChat home" className="flex shrink-0 items-center">
             <BrandLogo compact />
           </Link>
-
-          <span className="home-header-aside font-hand" aria-hidden="true">
-            small on purpose
-          </span>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-4">
             {authUser ? (
@@ -132,17 +128,6 @@ function HomePage() {
                 </svg>
                 a minute, promise
               </span>
-            </div>
-
-            <div className="home-maker">
-              <span className="home-maker-stamp" aria-hidden="true">
-                <BrandMark />
-              </span>
-              <p>
-                <span className="home-ps font-hand">P.S.</span>
-                <strong>Made by Pramod Nimare.</strong> No growth team, no ads, no clutter —
-                just a chat app that helps you say the right thing.
-              </p>
             </div>
           </section>
 

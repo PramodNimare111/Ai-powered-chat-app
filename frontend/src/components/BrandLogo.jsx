@@ -111,5 +111,4 @@ function BrandLogo({ className = "", compact = false }) {
   );
 }
 
-export { BrandMark };
 export default BrandLogo;
